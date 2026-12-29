@@ -1,0 +1,3 @@
+title=String 5, frets 0–12
+instructions=One pluck per fret, ascending, about one per second.
+expected=s5f0 s5f1 s5f2 s5f3 s5f4 s5f5 s5f6 s5f7 s5f8 s5f9 s5f10 s5f11 s5f12

@@ -1,0 +1,3 @@
+title=String 1, frets 12–22
+instructions=One pluck per fret, ascending, about one per second.
+expected=s1f12 s1f13 s1f14 s1f15 s1f16 s1f17 s1f18 s1f19 s1f20 s1f21 s1f22
