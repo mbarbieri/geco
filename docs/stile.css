@@ -1,0 +1,41 @@
+@font-face { font-family: Fredoka; font-weight: 600; src: url(font/fredoka_600.woff2); }
+@font-face { font-family: Figtree; font-weight: 400; src: url(font/figtree_400.woff2); }
+@font-face { font-family: Figtree; font-weight: 600; src: url(font/figtree_600.woff2); }
+@font-face { font-family: Figtree; font-weight: 700; src: url(font/figtree_700.woff2); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #F2F5FC; color: #17233F; font: 400 18px/1.4 Figtree, system-ui, sans-serif; }
+main { max-width: 480px; margin: 0 auto; padding: 24px 24px 40px; }
+section { display: flex; flex-direction: column; gap: 14px; }
+#inizio { min-height: calc(100dvh - 64px); justify-content: center; text-align: center; }
+#inizio img { margin: 0 auto; }
+h1 { font: 600 30px/1.18 Fredoka, system-ui, sans-serif; margin: 0; }
+p { margin: 0; }
+.piccolo { font-size: 15px; color: #55607A; }
+.etichetta { font-weight: 700; color: #2F4FDB; font-size: 16px; }
+.errore { background: #FFE4D8; color: #7E2C0D; border-radius: 18px; padding: 14px 16px; }
+button { font: 600 20px/1.2 Fredoka, system-ui, sans-serif; border-radius: 20px; min-height: 60px; padding: 12px 18px; width: 100%; cursor: pointer; }
+button:focus-visible, summary:focus-visible { outline: 3px solid #17233F; outline-offset: 3px; }
+.primario { color: #FFF; background: #2F4FDB; border: 0; border-bottom: 4px solid #2039A8; }
+.secondario { color: #17233F; background: #FFF; border: 2px solid #C3CEE4; }
+ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+#prove button { text-align: left; font: 400 16px/1.4 Figtree, system-ui, sans-serif; color: #55607A; background: #FFF; border: 2px solid #D9E1F0; padding: 14px 16px; }
+#prove strong { display: block; font: 600 20px/1.2 Fredoka, system-ui, sans-serif; color: #17233F; }
+#prove .esito { display: block; margin-top: 8px; border-radius: 12px; padding: 8px 12px; white-space: pre-line; background: #E3EAFD; color: #17233F; }
+#prove .bene { background: #D5F2E8; color: #0A5748; }
+#prove .male { background: #FFE4D8; color: #7E2C0D; }
+.scheda { background: #FFF; border: 2px solid #D9E1F0; border-radius: 22px; padding: 14px 18px; }
+.riga { display: flex; justify-content: space-between; align-items: center; min-height: 84px; }
+#nota { font: 600 70px/1.1 Fredoka, system-ui, sans-serif; }
+#centesimi { font-weight: 700; font-size: 20px; }
+.ago { position: relative; height: 10px; border-radius: 5px; margin: 6px 0; background: linear-gradient(90deg, #D9E1F0 45%, #8ADBA6 45% 55%, #D9E1F0 55%); }
+.ago i { position: absolute; top: -5px; left: 50%; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: #2F4FDB; }
+.ago i.spento { background: #C3CEE4; }
+.numeri { white-space: pre-line; font-weight: 600; min-height: 56px; }
+.volume { position: relative; height: 14px; border-radius: 7px; background: #D9E1F0; margin: 10px 0 6px; }
+.volume i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 7px; background: #2F4FDB; }
+.volume b { position: absolute; top: -4px; width: 3px; height: 22px; background: #17233F; }
+canvas { width: 100%; background: #FFF; border: 2px solid #D9E1F0; border-radius: 22px; }
+details { font-size: 15px; color: #55607A; }
+summary { padding: 12px 0; cursor: pointer; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }

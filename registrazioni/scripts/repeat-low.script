@@ -1,0 +1,3 @@
+title=Repeated low notes
+instructions=Open string 6 eight times quickly, then open string 5 eight times quickly. Do not mute between plucks.
+expected=s6f0 s6f0 s6f0 s6f0 s6f0 s6f0 s6f0 s6f0 s5f0 s5f0 s5f0 s5f0 s5f0 s5f0 s5f0 s5f0
