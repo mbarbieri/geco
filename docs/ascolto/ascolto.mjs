@@ -42,11 +42,15 @@ import {
   setOf45ia9pnfhe90 as setOf,
   getBooleanHashCode1bbj3u6b3v0a7 as getBooleanHashCode,
   hashCodeq5arwsb9dgti as hashCode,
-  noWhenBranchMatchedException2a6r7ubxgky5j as noWhenBranchMatchedException,
   max3idzx6y8yn3fk as max,
   min1hp1v7yf4yjv0 as min,
+  Collection1k04j3hzsbod0 as Collection,
+  isInterface3d6p8outrmvmk as isInterface,
   average1u332mxgzjdwv as average,
+  noWhenBranchMatchedException2a6r7ubxgky5j as noWhenBranchMatchedException,
   coerceIn1xblvmyr0tby6 as coerceIn_0,
+  THROW_CCE2g6jy02ryeudk as THROW_CCE,
+  Comparable198qfk8pnblz0 as Comparable,
   toList2z3tifmtru5ra as toList_0,
   copyToArray2j022khrow2yi as copyToArray,
   toList2enan2cfix0ie as toList_1,
@@ -82,6 +86,8 @@ initMetadataForCompanion(Companion_1);
 initMetadataForClass(Segmenter, 'Segmenter');
 initMetadataForClass(PitchEstimate, 'PitchEstimate');
 initMetadataForClass(YinDetector, 'YinDetector');
+initMetadataForCompanion(Companion_2);
+initMetadataForClass(Pitch, 'Pitch', VOID, VOID, [Comparable]);
 initMetadataForClass(Ascolto, 'Ascolto', Ascolto);
 //endregion
 function Biquad(b0, b1, b2, a1, a2) {
@@ -684,7 +690,7 @@ function Companion_getInstance_0() {
 }
 function FeatureExtractor(config) {
   this.i7_1 = config;
-  this.j7_1 = this.i7_1.g9();
+  this.j7_1 = this.i7_1.j9();
   var tmp = this;
   var tmp0 = this.i7_1.y7_1;
   // Inline function 'kotlin.math.max' call
@@ -698,7 +704,7 @@ function FeatureExtractor(config) {
   this.q7_1 = new SpectralFlux(this.i7_1);
   this.r7_1 = 0;
 }
-protoOf(FeatureExtractor).h9 = function (hop) {
+protoOf(FeatureExtractor).k9 = function (hop) {
   // Inline function 'kotlin.require' call
   if (!(hop.length === this.j7_1)) {
     var message = 'a hop must hold ' + this.j7_1 + ' samples, got ' + hop.length;
@@ -739,7 +745,7 @@ protoOf(FeatureExtractor).h9 = function (hop) {
   // Inline function 'kotlin.math.log10' call
   var x_0 = energy / this.j7_1 + 1.0E-12;
   var levelDb = 10.0 * log10(x_0);
-  var fluxValue = this.q7_1.s9(this.l7_1, this.k7_1 - this.i7_1.c8_1 | 0);
+  var fluxValue = this.q7_1.v9(this.l7_1, this.k7_1 - this.i7_1.c8_1 | 0);
   var tmp0_1 = this.l7_1;
   var tmp2_0 = this.m7_1;
   var tmp6_0 = this.k7_1 - this.i7_1.y7_1 | 0;
@@ -751,64 +757,64 @@ protoOf(FeatureExtractor).h9 = function (hop) {
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
   arrayCopy(tmp_0, tmp2_0, 0, tmp6_0, endIndex_0);
-  var pitch = this.p7_1.aa(this.m7_1);
+  var pitch = this.p7_1.da(this.m7_1);
   var _unary__edvuaz = this.r7_1;
   this.r7_1 = _unary__edvuaz + 1 | 0;
   return new Frame(_unary__edvuaz, levelDb, fluxValue, pitch);
 };
 function SpectralFlux(config) {
-  this.i9_1 = config.c8_1;
-  this.j9_1 = config.f8_1;
+  this.l9_1 = config.c8_1;
+  this.m9_1 = config.f8_1;
   var tmp = this;
   var tmp_0 = 0;
-  var tmp_1 = this.i9_1;
+  var tmp_1 = this.l9_1;
   var tmp_2 = new Float64Array(tmp_1);
   while (tmp_0 < tmp_1) {
     var tmp_3 = tmp_0;
     // Inline function 'kotlin.math.cos' call
-    var x = 2 * 3.141592653589793 * tmp_3 / this.i9_1;
+    var x = 2 * 3.141592653589793 * tmp_3 / this.l9_1;
     tmp_2[tmp_3] = 0.5 - 0.5 * Math.cos(x);
     tmp_0 = tmp_0 + 1 | 0;
   }
-  tmp.k9_1 = tmp_2;
-  this.l9_1 = new Float64Array(this.i9_1);
-  this.m9_1 = new Float64Array(this.i9_1);
-  this.n9_1 = new Float64Array((this.i9_1 / 2 | 0) + 1 | 0);
-  this.o9_1 = semitoneFilterbank(config.s7_1, this.i9_1, config.d8_1, config.e8_1);
-  this.p9_1 = new Float64Array(this.o9_1.j());
-  this.q9_1 = new Float64Array(this.o9_1.j());
-  this.r9_1 = false;
+  tmp.n9_1 = tmp_2;
+  this.o9_1 = new Float64Array(this.l9_1);
+  this.p9_1 = new Float64Array(this.l9_1);
+  this.q9_1 = new Float64Array((this.l9_1 / 2 | 0) + 1 | 0);
+  this.r9_1 = semitoneFilterbank(config.s7_1, this.l9_1, config.d8_1, config.e8_1);
+  this.s9_1 = new Float64Array(this.r9_1.j());
+  this.t9_1 = new Float64Array(this.r9_1.j());
+  this.u9_1 = false;
   // Inline function 'kotlin.require' call
-  if (!(this.i9_1 > 0 && (this.i9_1 & (this.i9_1 - 1 | 0)) === 0)) {
-    var message = 'fluxWindow must be a power of two, was ' + this.i9_1;
+  if (!(this.l9_1 > 0 && (this.l9_1 & (this.l9_1 - 1 | 0)) === 0)) {
+    var message = 'fluxWindow must be a power of two, was ' + this.l9_1;
     throw IllegalArgumentException_init_$Create$(toString(message));
   }
 }
-protoOf(SpectralFlux).s9 = function (samples, offset) {
+protoOf(SpectralFlux).v9 = function (samples, offset) {
   var inductionVariable = 0;
-  var last = this.i9_1;
+  var last = this.l9_1;
   if (inductionVariable < last)
     do {
       var i = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      this.l9_1[i] = samples[offset + i | 0] * this.k9_1[i];
-      this.m9_1[i] = 0.0;
+      this.o9_1[i] = samples[offset + i | 0] * this.n9_1[i];
+      this.p9_1[i] = 0.0;
     }
      while (inductionVariable < last);
-  fft(this.l9_1, this.m9_1);
+  fft(this.o9_1, this.p9_1);
   var inductionVariable_0 = 0;
-  var last_0 = this.n9_1.length - 1 | 0;
+  var last_0 = this.q9_1.length - 1 | 0;
   if (inductionVariable_0 <= last_0)
     do {
       var k = inductionVariable_0;
       inductionVariable_0 = inductionVariable_0 + 1 | 0;
       // Inline function 'kotlin.math.sqrt' call
-      var x = this.l9_1[k] * this.l9_1[k] + this.m9_1[k] * this.m9_1[k];
+      var x = this.o9_1[k] * this.o9_1[k] + this.p9_1[k] * this.p9_1[k];
       var tmp$ret$0 = Math.sqrt(x);
-      this.n9_1[k] = tmp$ret$0;
+      this.q9_1[k] = tmp$ret$0;
     }
      while (inductionVariable_0 <= last_0);
-  var iterator = this.o9_1.g();
+  var iterator = this.r9_1.g();
   var index = 0;
   while (iterator.h()) {
     var band = index;
@@ -822,33 +828,33 @@ protoOf(SpectralFlux).s9 = function (samples, offset) {
         var k_0 = inductionVariable_1;
         inductionVariable_1 = inductionVariable_1 + 1 | 0;
         if (!(weights[k_0] === 0.0))
-          sum = sum + weights[k_0] * this.n9_1[k_0];
+          sum = sum + weights[k_0] * this.q9_1[k_0];
       }
        while (inductionVariable_1 <= last_1);
-    var tmp = this.q9_1;
+    var tmp = this.t9_1;
     // Inline function 'kotlin.math.ln' call
-    var x_0 = 1.0 + this.j9_1 * sum;
+    var x_0 = 1.0 + this.m9_1 * sum;
     tmp[band] = Math.log(x_0);
   }
   var flux = 0.0;
-  if (this.r9_1) {
+  if (this.u9_1) {
     var inductionVariable_2 = 0;
-    var last_2 = this.q9_1.length - 1 | 0;
+    var last_2 = this.t9_1.length - 1 | 0;
     if (inductionVariable_2 <= last_2)
       do {
         var band_0 = inductionVariable_2;
         inductionVariable_2 = inductionVariable_2 + 1 | 0;
         var tmp_0 = flux;
         // Inline function 'kotlin.math.max' call
-        var b = this.q9_1[band_0] - this.p9_1[band_0];
+        var b = this.t9_1[band_0] - this.s9_1[band_0];
         flux = tmp_0 + Math.max(0.0, b);
       }
        while (inductionVariable_2 <= last_2);
   }
-  var swap = this.p9_1;
-  this.p9_1 = this.q9_1;
-  this.q9_1 = swap;
-  this.r9_1 = true;
+  var swap = this.s9_1;
+  this.s9_1 = this.t9_1;
+  this.t9_1 = swap;
+  this.u9_1 = true;
   return flux;
 };
 function semitoneFilterbank(sampleRate, fftSize, minHz, maxHz) {
@@ -957,60 +963,65 @@ function semitoneFilterbank$lambda_0($maxHz) {
   };
 }
 function NoiseFloor_init_$Init$(config, $this) {
-  NoiseFloor.call($this, coerceAtLeast(config.ba(config.u8_1), 1), config.t8_1, emptyList());
+  NoiseFloor.call($this, coerceAtLeast(config.ea(config.u8_1), 1), config.t8_1, emptyList());
   return $this;
 }
 function NoiseFloor_init_$Create$(config) {
   return NoiseFloor_init_$Init$(config, objectCreate(protoOf(NoiseFloor)));
 }
 function NoiseFloor(capacity, percentile, levels) {
-  this.ca_1 = capacity;
-  this.da_1 = percentile;
-  this.ea_1 = levels;
+  this.fa_1 = capacity;
+  this.ga_1 = percentile;
+  this.ha_1 = levels;
   var tmp = this;
   // Inline function 'kotlin.let' call
-  var sorted_0 = sorted(this.ea_1);
-  tmp.fa_1 = sorted_0.n() ? null : sorted_0.m(coerceAtMost(numberToInt(sorted_0.j() * this.da_1 / 100.0), sorted_0.j() - 1 | 0));
+  var sorted_0 = sorted(this.ha_1);
+  tmp.ia_1 = sorted_0.n() ? null : sorted_0.m(coerceAtMost(numberToInt(sorted_0.j() * this.ga_1 / 100.0), sorted_0.j() - 1 | 0));
 }
-protoOf(NoiseFloor).ga = function (levelDb) {
-  return new NoiseFloor(this.ca_1, this.da_1, takeLast(plus_0(this.ea_1, levelDb), this.ca_1));
+protoOf(NoiseFloor).ja = function (levelDb) {
+  return new NoiseFloor(this.fa_1, this.ga_1, takeLast(plus_0(this.ha_1, levelDb), this.fa_1));
 };
 function HeldNote(config, hops, spreadCents) {
   hops = hops === VOID ? 50 : hops;
   spreadCents = spreadCents === VOID ? 25.0 : spreadCents;
-  this.ha_1 = config;
-  this.ia_1 = hops;
-  this.ja_1 = spreadCents;
-  this.ka_1 = ArrayDeque_init_$Create$();
+  this.ka_1 = config;
+  this.la_1 = hops;
+  this.ma_1 = spreadCents;
+  this.na_1 = ArrayDeque_init_$Create$();
 }
-protoOf(HeldNote).la = function (frame, loud) {
-  var hz = frame.g7_1.ma_1;
-  if (hz == null || !loud || frame.g7_1.na_1 < this.ha_1.a9_1) {
-    this.ka_1.u4();
+protoOf(HeldNote).oa = function (frame, loud) {
+  var hz = frame.g7_1.pa_1;
+  if (hz == null || !loud || frame.g7_1.qa_1 < this.ka_1.d9_1) {
+    this.na_1.u4();
     return null;
   }
   // Inline function 'kotlin.math.log2' call
   var x = hz / 440.0;
   var tmp$ret$0 = log2(x);
-  this.ka_1.s4(69 + 12 * tmp$ret$0);
-  if (this.ka_1.m4_1 > this.ia_1) {
-    this.ka_1.t4();
+  this.na_1.s4(69 + 12 * tmp$ret$0);
+  if (this.na_1.m4_1 > this.la_1) {
+    this.na_1.t4();
   }
-  if (this.ka_1.m4_1 < this.ia_1)
+  if (this.na_1.m4_1 < this.la_1)
     return null;
-  var sorted_0 = sorted(this.ka_1);
-  var cut = this.ia_1 / 10 | 0;
+  var sorted_0 = sorted(this.na_1);
+  var cut = this.la_1 / 10 | 0;
   // Inline function 'kotlin.takeIf' call
-  var this_0 = sorted_0.m(this.ia_1 / 2 | 0);
+  var this_0 = sorted_0.m(this.la_1 / 2 | 0);
   var tmp;
-  if ((sorted_0.m((this.ia_1 - 1 | 0) - cut | 0) - sorted_0.m(cut)) * 100 <= this.ja_1) {
+  if ((sorted_0.m((this.la_1 - 1 | 0) - cut | 0) - sorted_0.m(cut)) * 100 <= this.ma_1) {
     tmp = this_0;
   } else {
     tmp = null;
   }
   return tmp;
 };
-function PipelineConfig(sampleRate, hopMs, inputHighPassHz, inputLowPassHz, clickLowPassHz, clickLowPassOrder, yinWindow, yinThreshold, minFrequencyHz, maxFrequencyHz, fluxWindow, fluxMinHz, fluxMaxHz, fluxLambda, fluxW1, fluxW3, fluxDelta, repluckRiseDb, minIoiMs, pitchedMinConfidence, attackSkipMs, confirmFrames, confirmSpreadCents, pendingTimeoutMs, gateOpenMarginDb, gateCloseMarginDb, gateCloseHoldMs, noiseFloorPercentile, noiseFloorWindowMs, calibrationMs, releaseDropDb, legatoEnabled, legatoConfirmMs, legatoIgnoredJumpSemitones, tunerMinConfidence, tunerLevelMarginDb, tunerMedianFrames, tunerInTuneCents, tunerOutOfTuneCents, tunerHoldMs) {
+function get_WEB_CONFIG() {
+  _init_properties_PipelineConfig_kt__svuuc();
+  return WEB_CONFIG;
+}
+var WEB_CONFIG;
+function PipelineConfig(sampleRate, hopMs, inputHighPassHz, inputLowPassHz, clickLowPassHz, clickLowPassOrder, yinWindow, yinThreshold, minFrequencyHz, maxFrequencyHz, fluxWindow, fluxMinHz, fluxMaxHz, fluxLambda, fluxW1, fluxW3, fluxDelta, repluckRiseDb, minIoiMs, pitchedMinConfidence, attackSkipMs, confirmFrames, confirmSpreadCents, pendingTimeoutMs, gateOpenMarginDb, gateCloseMarginDb, gateCloseHoldMs, noiseFloorPercentile, noiseFloorWindowMs, calibrationMs, releaseDropDb, legatoEnabled, legatoConfirmMs, legatoIgnoredJumpSemitones, steadySpreadCents, octaveFixMs, octaveFixFrames, tunerMinConfidence, tunerLevelMarginDb, tunerMedianFrames, tunerInTuneCents, tunerOutOfTuneCents, tunerHoldMs) {
   sampleRate = sampleRate === VOID ? 48000 : sampleRate;
   hopMs = hopMs === VOID ? 10.0 : hopMs;
   inputHighPassHz = inputHighPassHz === VOID ? 60.0 : inputHighPassHz;
@@ -1045,6 +1056,9 @@ function PipelineConfig(sampleRate, hopMs, inputHighPassHz, inputLowPassHz, clic
   legatoEnabled = legatoEnabled === VOID ? true : legatoEnabled;
   legatoConfirmMs = legatoConfirmMs === VOID ? 80.0 : legatoConfirmMs;
   legatoIgnoredJumpSemitones = legatoIgnoredJumpSemitones === VOID ? setOf([12, 19, 24]) : legatoIgnoredJumpSemitones;
+  steadySpreadCents = steadySpreadCents === VOID ? null : steadySpreadCents;
+  octaveFixMs = octaveFixMs === VOID ? 0.0 : octaveFixMs;
+  octaveFixFrames = octaveFixFrames === VOID ? 3 : octaveFixFrames;
   tunerMinConfidence = tunerMinConfidence === VOID ? 0.7 : tunerMinConfidence;
   tunerLevelMarginDb = tunerLevelMarginDb === VOID ? 12.0 : tunerLevelMarginDb;
   tunerMedianFrames = tunerMedianFrames === VOID ? 9 : tunerMedianFrames;
@@ -1085,12 +1099,15 @@ function PipelineConfig(sampleRate, hopMs, inputHighPassHz, inputLowPassHz, clic
   this.x8_1 = legatoEnabled;
   this.y8_1 = legatoConfirmMs;
   this.z8_1 = legatoIgnoredJumpSemitones;
-  this.a9_1 = tunerMinConfidence;
-  this.b9_1 = tunerLevelMarginDb;
-  this.c9_1 = tunerMedianFrames;
-  this.d9_1 = tunerInTuneCents;
-  this.e9_1 = tunerOutOfTuneCents;
-  this.f9_1 = tunerHoldMs;
+  this.a9_1 = steadySpreadCents;
+  this.b9_1 = octaveFixMs;
+  this.c9_1 = octaveFixFrames;
+  this.d9_1 = tunerMinConfidence;
+  this.e9_1 = tunerLevelMarginDb;
+  this.f9_1 = tunerMedianFrames;
+  this.g9_1 = tunerInTuneCents;
+  this.h9_1 = tunerOutOfTuneCents;
+  this.i9_1 = tunerHoldMs;
   // Inline function 'kotlin.require' call
   if (!(this.s7_1 > 0)) {
     var message = 'sampleRate must be positive, was ' + this.s7_1;
@@ -1123,19 +1140,19 @@ function PipelineConfig(sampleRate, hopMs, inputHighPassHz, inputLowPassHz, clic
     throw IllegalArgumentException_init_$Create$(toString(message_4));
   }
   // Inline function 'kotlin.require' call
-  if (!(this.d9_1 < this.e9_1)) {
-    var message_5 = 'tunerInTuneCents (' + this.d9_1 + ') must be below tunerOutOfTuneCents (' + this.e9_1 + ')';
+  if (!(this.g9_1 < this.h9_1)) {
+    var message_5 = 'tunerInTuneCents (' + this.g9_1 + ') must be below tunerOutOfTuneCents (' + this.h9_1 + ')';
     throw IllegalArgumentException_init_$Create$(toString(message_5));
   }
 }
-protoOf(PipelineConfig).g9 = function () {
+protoOf(PipelineConfig).j9 = function () {
   return roundToInt(this.s7_1 * this.t7_1 / 1000.0);
 };
-protoOf(PipelineConfig).ba = function (ms) {
+protoOf(PipelineConfig).ea = function (ms) {
   return roundToInt(ms / this.t7_1);
 };
 protoOf(PipelineConfig).toString = function () {
-  return 'PipelineConfig(sampleRate=' + this.s7_1 + ', hopMs=' + this.t7_1 + ', inputHighPassHz=' + this.u7_1 + ', inputLowPassHz=' + this.v7_1 + ', clickLowPassHz=' + this.w7_1 + ', clickLowPassOrder=' + this.x7_1 + ', yinWindow=' + this.y7_1 + ', yinThreshold=' + this.z7_1 + ', minFrequencyHz=' + this.a8_1 + ', maxFrequencyHz=' + this.b8_1 + ', fluxWindow=' + this.c8_1 + ', fluxMinHz=' + this.d8_1 + ', fluxMaxHz=' + this.e8_1 + ', fluxLambda=' + this.f8_1 + ', fluxW1=' + this.g8_1 + ', fluxW3=' + this.h8_1 + ', fluxDelta=' + this.i8_1 + ', repluckRiseDb=' + this.j8_1 + ', minIoiMs=' + this.k8_1 + ', pitchedMinConfidence=' + this.l8_1 + ', attackSkipMs=' + this.m8_1 + ', confirmFrames=' + this.n8_1 + ', confirmSpreadCents=' + this.o8_1 + ', pendingTimeoutMs=' + this.p8_1 + ', gateOpenMarginDb=' + this.q8_1 + ', gateCloseMarginDb=' + this.r8_1 + ', gateCloseHoldMs=' + this.s8_1 + ', noiseFloorPercentile=' + this.t8_1 + ', noiseFloorWindowMs=' + this.u8_1 + ', calibrationMs=' + this.v8_1 + ', releaseDropDb=' + this.w8_1 + ', legatoEnabled=' + this.x8_1 + ', legatoConfirmMs=' + this.y8_1 + ', legatoIgnoredJumpSemitones=' + toString(this.z8_1) + ', tunerMinConfidence=' + this.a9_1 + ', tunerLevelMarginDb=' + this.b9_1 + ', tunerMedianFrames=' + this.c9_1 + ', tunerInTuneCents=' + this.d9_1 + ', tunerOutOfTuneCents=' + this.e9_1 + ', tunerHoldMs=' + this.f9_1 + ')';
+  return 'PipelineConfig(sampleRate=' + this.s7_1 + ', hopMs=' + this.t7_1 + ', inputHighPassHz=' + this.u7_1 + ', inputLowPassHz=' + this.v7_1 + ', clickLowPassHz=' + this.w7_1 + ', clickLowPassOrder=' + this.x7_1 + ', yinWindow=' + this.y7_1 + ', yinThreshold=' + this.z7_1 + ', minFrequencyHz=' + this.a8_1 + ', maxFrequencyHz=' + this.b8_1 + ', fluxWindow=' + this.c8_1 + ', fluxMinHz=' + this.d8_1 + ', fluxMaxHz=' + this.e8_1 + ', fluxLambda=' + this.f8_1 + ', fluxW1=' + this.g8_1 + ', fluxW3=' + this.h8_1 + ', fluxDelta=' + this.i8_1 + ', repluckRiseDb=' + this.j8_1 + ', minIoiMs=' + this.k8_1 + ', pitchedMinConfidence=' + this.l8_1 + ', attackSkipMs=' + this.m8_1 + ', confirmFrames=' + this.n8_1 + ', confirmSpreadCents=' + this.o8_1 + ', pendingTimeoutMs=' + this.p8_1 + ', gateOpenMarginDb=' + this.q8_1 + ', gateCloseMarginDb=' + this.r8_1 + ', gateCloseHoldMs=' + this.s8_1 + ', noiseFloorPercentile=' + this.t8_1 + ', noiseFloorWindowMs=' + this.u8_1 + ', calibrationMs=' + this.v8_1 + ', releaseDropDb=' + this.w8_1 + ', legatoEnabled=' + this.x8_1 + ', legatoConfirmMs=' + this.y8_1 + ', legatoIgnoredJumpSemitones=' + toString(this.z8_1) + ', steadySpreadCents=' + this.a9_1 + ', octaveFixMs=' + this.b9_1 + ', octaveFixFrames=' + this.c9_1 + ', tunerMinConfidence=' + this.d9_1 + ', tunerLevelMarginDb=' + this.e9_1 + ', tunerMedianFrames=' + this.f9_1 + ', tunerInTuneCents=' + this.g9_1 + ', tunerOutOfTuneCents=' + this.h9_1 + ', tunerHoldMs=' + this.i9_1 + ')';
 };
 protoOf(PipelineConfig).hashCode = function () {
   var result = this.s7_1;
@@ -1172,12 +1189,15 @@ protoOf(PipelineConfig).hashCode = function () {
   result = imul(result, 31) + getBooleanHashCode(this.x8_1) | 0;
   result = imul(result, 31) + getNumberHashCode(this.y8_1) | 0;
   result = imul(result, 31) + hashCode(this.z8_1) | 0;
-  result = imul(result, 31) + getNumberHashCode(this.a9_1) | 0;
+  result = imul(result, 31) + (this.a9_1 == null ? 0 : getNumberHashCode(this.a9_1)) | 0;
   result = imul(result, 31) + getNumberHashCode(this.b9_1) | 0;
   result = imul(result, 31) + this.c9_1 | 0;
   result = imul(result, 31) + getNumberHashCode(this.d9_1) | 0;
   result = imul(result, 31) + getNumberHashCode(this.e9_1) | 0;
-  result = imul(result, 31) + getNumberHashCode(this.f9_1) | 0;
+  result = imul(result, 31) + this.f9_1 | 0;
+  result = imul(result, 31) + getNumberHashCode(this.g9_1) | 0;
+  result = imul(result, 31) + getNumberHashCode(this.h9_1) | 0;
+  result = imul(result, 31) + getNumberHashCode(this.i9_1) | 0;
   return result;
 };
 protoOf(PipelineConfig).equals = function (other) {
@@ -1263,24 +1283,51 @@ protoOf(PipelineConfig).equals = function (other) {
     return false;
   if (!equals(this.e9_1, other.e9_1))
     return false;
-  if (!equals(this.f9_1, other.f9_1))
+  if (!(this.f9_1 === other.f9_1))
+    return false;
+  if (!equals(this.g9_1, other.g9_1))
+    return false;
+  if (!equals(this.h9_1, other.h9_1))
+    return false;
+  if (!equals(this.i9_1, other.i9_1))
     return false;
   return true;
 };
-function NoteEvent(pitch, cents, onsetHop, confidence) {
-  this.oa_1 = pitch;
-  this.pa_1 = cents;
-  this.qa_1 = onsetHop;
-  this.ra_1 = confidence;
+var properties_initialized_PipelineConfig_kt_tax20q;
+function _init_properties_PipelineConfig_kt__svuuc() {
+  if (!properties_initialized_PipelineConfig_kt_tax20q) {
+    properties_initialized_PipelineConfig_kt_tax20q = true;
+    WEB_CONFIG = new PipelineConfig(VOID, VOID, VOID, VOID, VOID, 10, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, VOID, 15.0, 200.0);
+  }
 }
+function NoteEvent(pitch, cents, onsetHop, confidence, replacesLast) {
+  replacesLast = replacesLast === VOID ? false : replacesLast;
+  this.ra_1 = pitch;
+  this.sa_1 = cents;
+  this.ta_1 = onsetHop;
+  this.ua_1 = confidence;
+  this.va_1 = replacesLast;
+}
+protoOf(NoteEvent).wa = function (pitch, cents, onsetHop, confidence, replacesLast) {
+  return new NoteEvent(pitch, cents, onsetHop, confidence, replacesLast);
+};
+protoOf(NoteEvent).xa = function (pitch, cents, onsetHop, confidence, replacesLast, $super) {
+  pitch = pitch === VOID ? this.ra_1 : pitch;
+  cents = cents === VOID ? this.sa_1 : cents;
+  onsetHop = onsetHop === VOID ? this.ta_1 : onsetHop;
+  confidence = confidence === VOID ? this.ua_1 : confidence;
+  replacesLast = replacesLast === VOID ? this.va_1 : replacesLast;
+  return $super === VOID ? this.wa(pitch, cents, onsetHop, confidence, replacesLast) : $super.wa.call(this, new Pitch(pitch), cents, onsetHop, confidence, replacesLast);
+};
 protoOf(NoteEvent).toString = function () {
-  return 'NoteEvent(pitch=' + Pitch__toString_impl_h9tl9d(this.oa_1) + ', cents=' + this.pa_1 + ', onsetHop=' + this.qa_1 + ', confidence=' + this.ra_1 + ')';
+  return 'NoteEvent(pitch=' + Pitch__toString_impl_h9tl9d(this.ra_1) + ', cents=' + this.sa_1 + ', onsetHop=' + this.ta_1 + ', confidence=' + this.ua_1 + ', replacesLast=' + this.va_1 + ')';
 };
 protoOf(NoteEvent).hashCode = function () {
-  var result = Pitch__hashCode_impl_4hcbji(this.oa_1);
-  result = imul(result, 31) + getNumberHashCode(this.pa_1) | 0;
-  result = imul(result, 31) + this.qa_1 | 0;
-  result = imul(result, 31) + getNumberHashCode(this.ra_1) | 0;
+  var result = Pitch__hashCode_impl_4hcbji(this.ra_1);
+  result = imul(result, 31) + getNumberHashCode(this.sa_1) | 0;
+  result = imul(result, 31) + this.ta_1 | 0;
+  result = imul(result, 31) + getNumberHashCode(this.ua_1) | 0;
+  result = imul(result, 31) + getBooleanHashCode(this.va_1) | 0;
   return result;
 };
 protoOf(NoteEvent).equals = function (other) {
@@ -1288,13 +1335,15 @@ protoOf(NoteEvent).equals = function (other) {
     return true;
   if (!(other instanceof NoteEvent))
     return false;
-  if (!(this.oa_1 === other.oa_1))
+  if (!(this.ra_1 === other.ra_1))
     return false;
-  if (!equals(this.pa_1, other.pa_1))
+  if (!equals(this.sa_1, other.sa_1))
     return false;
-  if (!(this.qa_1 === other.qa_1))
+  if (!(this.ta_1 === other.ta_1))
     return false;
-  if (!equals(this.ra_1, other.ra_1))
+  if (!equals(this.ua_1, other.ua_1))
+    return false;
+  if (!(this.va_1 === other.va_1))
     return false;
   return true;
 };
@@ -1337,45 +1386,49 @@ function Tail_getInstance() {
   return Tail_instance;
 }
 function Pending(onsetHop, peakDb) {
-  this.sa_1 = onsetHop;
-  this.ta_1 = peakDb;
-  this.ua_1 = ArrayList_init_$Create$_0();
+  this.ya_1 = onsetHop;
+  this.za_1 = peakDb;
+  this.ab_1 = ArrayList_init_$Create$_0();
+  this.bb_1 = false;
 }
-function Held(pitch, peakDb) {
-  this.va_1 = pitch;
-  this.wa_1 = peakDb;
-  this.xa_1 = null;
+function Held(pitch, peakDb, onsetHop, emittedHop) {
+  this.cb_1 = pitch;
+  this.db_1 = peakDb;
+  this.eb_1 = onsetHop;
+  this.fb_1 = emittedHop;
+  this.gb_1 = ArrayList_init_$Create$_0();
+  this.hb_1 = null;
 }
 function LegatoCandidate(midi, startHop) {
-  this.ya_1 = midi;
-  this.za_1 = startHop;
-  this.ab_1 = ArrayList_init_$Create$_0();
+  this.ib_1 = midi;
+  this.jb_1 = startHop;
+  this.kb_1 = ArrayList_init_$Create$_0();
 }
 function updateGate($this, frame) {
-  var tmp0_elvis_lhs = $this.kb_1.fa_1;
+  var tmp0_elvis_lhs = $this.vb_1.ia_1;
   var floor = tmp0_elvis_lhs == null ? frame.e7_1 : tmp0_elvis_lhs;
-  if (!$this.mb_1) {
-    if (frame.e7_1 >= floor + $this.bb_1.q8_1) {
-      $this.mb_1 = true;
-      $this.nb_1 = 0;
+  if (!$this.xb_1) {
+    if (frame.e7_1 >= floor + $this.lb_1.q8_1) {
+      $this.xb_1 = true;
+      $this.yb_1 = 0;
     }
     return Unit_instance;
   }
-  if (frame.e7_1 < floor + $this.bb_1.r8_1) {
-    $this.nb_1 = $this.nb_1 + 1 | 0;
+  if (frame.e7_1 < floor + $this.lb_1.r8_1) {
+    $this.yb_1 = $this.yb_1 + 1 | 0;
   } else {
-    $this.nb_1 = 0;
+    $this.yb_1 = 0;
   }
-  if ($this.nb_1 >= $this.db_1)
-    $this.mb_1 = false;
+  if ($this.yb_1 >= $this.nb_1)
+    $this.xb_1 = false;
 }
 function findOnset($this, frame, justOpened) {
   var hop = frame.d7_1;
   if (justOpened && ioiAllows($this, hop))
     return hop;
-  var queued = $this.pb_1;
+  var queued = $this.ac_1;
   if (!(queued == null) && hop >= (queued + 2 | 0)) {
-    $this.pb_1 = null;
+    $this.ac_1 = null;
     var before = frameAt($this, queued - 1 | 0).e7_1;
     // Inline function 'kotlin.collections.maxOf' call
     var iterator = numberRangeToNumber(queued, queued + 2 | 0).g();
@@ -1391,46 +1444,45 @@ function findOnset($this, frame, justOpened) {
       maxValue = Math.max(a, v);
     }
     var after = maxValue;
-    if (after - before >= $this.bb_1.j8_1 && ioiAllows($this, queued))
+    if (after - before >= $this.lb_1.j8_1 && ioiAllows($this, queued))
       return queued;
   }
   if (!isFluxPeak($this, frame) || !ioiAllows($this, hop))
     return null;
-  var tmp0_subject = $this.lb_1;
+  var current = $this.wb_1;
   var tmp;
   var tmp_0;
-  if (tmp0_subject instanceof Held) {
+  if (current instanceof Held) {
     tmp_0 = true;
   } else {
-    tmp_0 = equals(tmp0_subject, Tail_instance);
+    tmp_0 = equals(current, Tail_instance);
   }
   if (tmp_0) {
-    if ($this.pb_1 == null && hop >= 1)
-      $this.pb_1 = hop;
-    tmp = null;
+    tmp = true;
   } else {
     var tmp_1;
-    if (tmp0_subject instanceof Pending) {
-      tmp_1 = true;
+    if (current instanceof Pending) {
+      tmp_1 = current.bb_1;
     } else {
-      tmp_1 = equals(tmp0_subject, Idle_instance);
+      tmp_1 = false;
     }
-    if (tmp_1) {
-      tmp = hop;
-    } else {
-      noWhenBranchMatchedException();
-    }
+    tmp = tmp_1;
   }
-  return tmp;
+  var sounding = tmp;
+  if (!sounding)
+    return hop;
+  if ($this.ac_1 == null && hop >= 1)
+    $this.ac_1 = hop;
+  return null;
 }
 function ioiAllows($this, hop) {
-  return (hop - $this.ob_1 | 0) > $this.eb_1;
+  return (hop - $this.zb_1 | 0) > $this.ob_1;
 }
 function isFluxPeak($this, frame) {
   var hop = frame.d7_1;
-  if (hop < $this.bb_1.h8_1 || $this.ib_1.m4_1 < ($this.bb_1.h8_1 + 1 | 0))
+  if (hop < $this.lb_1.h8_1 || $this.tb_1.m4_1 < ($this.lb_1.h8_1 + 1 | 0))
     return false;
-  var inductionVariable = hop - $this.bb_1.g8_1 | 0;
+  var inductionVariable = hop - $this.lb_1.g8_1 | 0;
   if (inductionVariable < hop)
     do {
       var h = inductionVariable;
@@ -1440,7 +1492,7 @@ function isFluxPeak($this, frame) {
     }
      while (inductionVariable < hop);
   var sum = 0.0;
-  var inductionVariable_0 = hop - $this.bb_1.h8_1 | 0;
+  var inductionVariable_0 = hop - $this.lb_1.h8_1 | 0;
   if (inductionVariable_0 <= hop)
     do {
       var h_0 = inductionVariable_0;
@@ -1448,23 +1500,23 @@ function isFluxPeak($this, frame) {
       sum = sum + frameAt($this, h_0).f7_1;
     }
      while (!(h_0 === hop));
-  return frame.f7_1 >= sum / ($this.bb_1.h8_1 + 1 | 0) + $this.bb_1.i8_1;
+  return frame.f7_1 >= sum / ($this.lb_1.h8_1 + 1 | 0) + $this.lb_1.i8_1;
 }
 function processPending($this, pending, frame) {
   var tmp = pending;
-  var tmp0 = pending.ta_1;
+  var tmp0 = pending.za_1;
   // Inline function 'kotlin.comparisons.maxOf' call
   var b = frame.e7_1;
-  tmp.ta_1 = Math.max(tmp0, b);
-  var sinceOnset = frame.d7_1 - pending.sa_1 | 0;
-  if (sinceOnset < $this.fb_1)
+  tmp.za_1 = Math.max(tmp0, b);
+  var sinceOnset = frame.d7_1 - pending.ya_1 | 0;
+  if (sinceOnset < $this.pb_1)
     return null;
   if (isPitched($this, frame)) {
     // Inline function 'kotlin.collections.plusAssign' call
-    pending.ua_1.e(frame);
+    pending.ab_1.e(frame);
   }
-  if (pending.ua_1.j() >= $this.bb_1.n8_1) {
-    var window_0 = takeLast(pending.ua_1, $this.bb_1.n8_1);
+  if (pending.ab_1.j() >= $this.lb_1.n8_1) {
+    var window_0 = takeLast(pending.ab_1, $this.lb_1.n8_1);
     // Inline function 'kotlin.collections.map' call
     // Inline function 'kotlin.collections.mapTo' call
     var destination = ArrayList_init_$Create$(collectionSizeOrDefault(window_0, 10));
@@ -1475,54 +1527,107 @@ function processPending($this, pending, frame) {
       destination.e(tmp$ret$4);
     }
     var midis = destination;
-    if ((max(midis) - min(midis)) * 100.0 <= $this.bb_1.o8_1) {
-      return emit($this, sorted(midis).m(midis.j() / 2 | 0), window_0, pending.sa_1, pending.ta_1);
+    var spreadCents = (max(midis) - min(midis)) * 100.0;
+    if (spreadCents <= $this.lb_1.o8_1)
+      pending.bb_1 = true;
+    var tmp0_elvis_lhs = $this.lb_1.a9_1;
+    if (spreadCents <= (tmp0_elvis_lhs == null ? $this.lb_1.o8_1 : tmp0_elvis_lhs)) {
+      return emit($this, sorted(midis).m(midis.j() / 2 | 0), window_0, pending.ya_1, pending.za_1);
     }
   }
-  if (sinceOnset > $this.gb_1)
-    $this.lb_1 = Tail_instance;
+  if (sinceOnset > $this.qb_1)
+    $this.wb_1 = Tail_instance;
   return null;
 }
 function processHeld($this, held, frame) {
   var tmp = held;
-  var tmp0 = held.wa_1;
+  var tmp0 = held.db_1;
   // Inline function 'kotlin.comparisons.maxOf' call
   var b = frame.e7_1;
-  tmp.wa_1 = Math.max(tmp0, b);
-  if (frame.e7_1 < held.wa_1 - $this.bb_1.w8_1) {
-    $this.lb_1 = Tail_instance;
+  tmp.db_1 = Math.max(tmp0, b);
+  if (frame.e7_1 < held.db_1 - $this.lb_1.w8_1) {
+    $this.wb_1 = Tail_instance;
     return null;
   }
-  if (!$this.bb_1.x8_1 || !isPitched($this, frame)) {
-    held.xa_1 = null;
+  var tmp0_safe_receiver = fixOctave($this, held, frame);
+  if (tmp0_safe_receiver == null)
+    null;
+  else {
+    // Inline function 'kotlin.let' call
+    return tmp0_safe_receiver;
+  }
+  if (!$this.lb_1.x8_1 || !isPitched($this, frame)) {
+    held.hb_1 = null;
     return null;
   }
   var midi = fractionalMidi($this, frame);
   var nearest = roundToInt(midi);
-  var jump = abs(nearest - _Pitch___get_midi__impl__3f0xy9(held.va_1) | 0);
-  if (jump === 0 || $this.bb_1.z8_1.t(jump)) {
-    held.xa_1 = null;
+  var jump = abs(nearest - _Pitch___get_midi__impl__3f0xy9(held.cb_1) | 0);
+  if (jump === 0 || $this.lb_1.z8_1.t(jump)) {
+    held.hb_1 = null;
     return null;
   }
-  var candidate = held.xa_1;
-  if (candidate == null || !(candidate.ya_1 === nearest)) {
+  var candidate = held.hb_1;
+  if (candidate == null || !(candidate.ib_1 === nearest)) {
     var tmp_0 = held;
     // Inline function 'kotlin.also' call
     var this_0 = new LegatoCandidate(nearest, frame.d7_1);
     // Inline function 'kotlin.collections.plusAssign' call
-    this_0.ab_1.e(frame);
-    tmp_0.xa_1 = this_0;
+    this_0.kb_1.e(frame);
+    tmp_0.hb_1 = this_0;
     return null;
   }
   // Inline function 'kotlin.collections.plusAssign' call
-  candidate.ab_1.e(frame);
-  if ((frame.d7_1 - candidate.za_1 | 0) < $this.hb_1)
+  candidate.kb_1.e(frame);
+  if ((frame.d7_1 - candidate.jb_1 | 0) < $this.sb_1)
     return null;
-  return emit($this, midi, candidate.ab_1, candidate.za_1, held.wa_1);
+  return emit($this, midi, candidate.kb_1, candidate.jb_1, held.db_1);
+}
+function fixOctave($this, held, frame) {
+  if ((frame.d7_1 - held.fb_1 | 0) > $this.rb_1 || !isPitched($this, frame))
+    return null;
+  var midi = fractionalMidi($this, frame);
+  if (!$this.lb_1.z8_1.t(_Pitch___get_midi__impl__3f0xy9(held.cb_1) - roundToInt(midi) | 0))
+    return null;
+  // Inline function 'kotlin.collections.plusAssign' call
+  held.gb_1.e(frame);
+  var tmp;
+  if (held.gb_1.j() < $this.lb_1.c9_1) {
+    tmp = true;
+  } else {
+    var tmp0 = held.gb_1;
+    var tmp$ret$1;
+    $l$block_0: {
+      // Inline function 'kotlin.collections.any' call
+      var tmp_0;
+      if (isInterface(tmp0, Collection)) {
+        tmp_0 = tmp0.n();
+      } else {
+        tmp_0 = false;
+      }
+      if (tmp_0) {
+        tmp$ret$1 = false;
+        break $l$block_0;
+      }
+      var _iterator__ex2g4s = tmp0.g();
+      while (_iterator__ex2g4s.h()) {
+        var element = _iterator__ex2g4s.i();
+        if (!(roundToInt(fractionalMidi($this, element)) === roundToInt(midi))) {
+          tmp$ret$1 = true;
+          break $l$block_0;
+        }
+      }
+      tmp$ret$1 = false;
+    }
+    tmp = tmp$ret$1;
+  }
+  if (tmp)
+    return null;
+  return emit($this, midi, held.gb_1, held.eb_1, held.db_1).xa(VOID, VOID, VOID, VOID, true);
 }
 function emit($this, midi, confirming, onsetHop, peakDb) {
   var pitch = _Pitch___init__impl__oe7ws9(roundToInt(midi));
-  $this.lb_1 = new Held(pitch, peakDb);
+  $this.wb_1 = new Held(pitch, peakDb, onsetHop, $this.tb_1.q4().d7_1);
   var tmp = (midi - _Pitch___get_midi__impl__3f0xy9(pitch)) * 100.0;
   // Inline function 'kotlin.collections.map' call
   // Inline function 'kotlin.collections.mapTo' call
@@ -1530,25 +1635,25 @@ function emit($this, midi, confirming, onsetHop, peakDb) {
   var _iterator__ex2g4s = confirming.g();
   while (_iterator__ex2g4s.h()) {
     var item = _iterator__ex2g4s.i();
-    var tmp$ret$2 = item.g7_1.na_1;
+    var tmp$ret$2 = item.g7_1.qa_1;
     destination.e(tmp$ret$2);
   }
   return new NoteEvent(pitch, tmp, onsetHop, average(destination));
 }
 function isPitched($this, frame) {
-  return !(frame.g7_1.ma_1 == null) && frame.g7_1.na_1 >= $this.bb_1.l8_1;
+  return !(frame.g7_1.pa_1 == null) && frame.g7_1.qa_1 >= $this.lb_1.l8_1;
 }
 function frameAt($this, hop) {
-  var index = ((hop - $this.ib_1.q4().d7_1 | 0) + $this.ib_1.m4_1 | 0) - 1 | 0;
+  var index = ((hop - $this.tb_1.q4().d7_1 | 0) + $this.tb_1.m4_1 | 0) - 1 | 0;
   // Inline function 'kotlin.require' call
-  if (!(0 <= index ? index <= ($this.ib_1.j() - 1 | 0) : false)) {
-    var message = 'hop ' + hop + ' is outside the kept frames ' + $this.ib_1.p4().d7_1 + '..' + $this.ib_1.q4().d7_1;
+  if (!(0 <= index ? index <= ($this.tb_1.j() - 1 | 0) : false)) {
+    var message = 'hop ' + hop + ' is outside the kept frames ' + $this.tb_1.p4().d7_1 + '..' + $this.tb_1.q4().d7_1;
     throw IllegalArgumentException_init_$Create$(toString(message));
   }
-  return $this.ib_1.m(index);
+  return $this.tb_1.m(index);
 }
 function fractionalMidi($this, frame) {
-  var tmp0 = frame.g7_1.ma_1;
+  var tmp0 = frame.g7_1.pa_1;
   var tmp$ret$0;
   $l$block: {
     // Inline function 'kotlin.requireNotNull' call
@@ -1566,59 +1671,60 @@ function fractionalMidi($this, frame) {
   return 69.0 + 12.0 * log2(x);
 }
 function Companion_1() {
-  this.rb_1 = 2;
+  this.cc_1 = 2;
 }
 var Companion_instance_1;
 function Companion_getInstance_1() {
   return Companion_instance_1;
 }
 function Segmenter(config) {
-  this.bb_1 = config;
-  this.cb_1 = this.bb_1.ba(this.bb_1.v8_1);
-  this.db_1 = this.bb_1.ba(this.bb_1.s8_1);
-  this.eb_1 = this.bb_1.ba(this.bb_1.k8_1);
-  this.fb_1 = this.bb_1.ba(this.bb_1.m8_1);
-  this.gb_1 = this.bb_1.ba(this.bb_1.p8_1);
-  this.hb_1 = this.bb_1.ba(this.bb_1.y8_1);
-  this.ib_1 = ArrayDeque_init_$Create$();
+  this.lb_1 = config;
+  this.mb_1 = this.lb_1.ea(this.lb_1.v8_1);
+  this.nb_1 = this.lb_1.ea(this.lb_1.s8_1);
+  this.ob_1 = this.lb_1.ea(this.lb_1.k8_1);
+  this.pb_1 = this.lb_1.ea(this.lb_1.m8_1);
+  this.qb_1 = this.lb_1.ea(this.lb_1.p8_1);
+  this.rb_1 = this.lb_1.ea(this.lb_1.b9_1);
+  this.sb_1 = this.lb_1.ea(this.lb_1.y8_1);
+  this.tb_1 = ArrayDeque_init_$Create$();
   var tmp = this;
   // Inline function 'kotlin.comparisons.maxOf' call
-  var a = this.bb_1.h8_1 + 1 | 0;
-  tmp.jb_1 = Math.max(a, 4);
-  this.kb_1 = NoiseFloor_init_$Create$(this.bb_1);
-  this.lb_1 = Idle_instance;
-  this.mb_1 = false;
-  this.nb_1 = 0;
-  this.ob_1 = -1073741824;
-  this.pb_1 = null;
-  this.qb_1 = false;
+  var a = this.lb_1.h8_1 + 1 | 0;
+  tmp.ub_1 = Math.max(a, 4);
+  this.vb_1 = NoiseFloor_init_$Create$(this.lb_1);
+  this.wb_1 = Idle_instance;
+  this.xb_1 = false;
+  this.yb_1 = 0;
+  this.zb_1 = -1073741824;
+  this.ac_1 = null;
+  this.bc_1 = false;
 }
-protoOf(Segmenter).sb = function () {
-  return this.kb_1.fa_1;
+protoOf(Segmenter).dc = function () {
+  return this.vb_1.ia_1;
 };
-protoOf(Segmenter).tb = function (frame) {
-  this.ib_1.s4(frame);
-  if (this.ib_1.m4_1 > this.jb_1) {
-    this.ib_1.t4();
+protoOf(Segmenter).ec = function (frame) {
+  this.tb_1.s4(frame);
+  if (this.tb_1.m4_1 > this.ub_1) {
+    this.tb_1.t4();
   }
-  if (equals(this.lb_1, Idle_instance))
-    this.kb_1 = this.kb_1.ga(frame.e7_1);
-  if (frame.d7_1 < this.cb_1)
+  if (equals(this.wb_1, Idle_instance))
+    this.vb_1 = this.vb_1.ja(frame.e7_1);
+  if (frame.d7_1 < this.mb_1)
     return null;
-  this.qb_1 = true;
-  var wasOpen = this.mb_1;
+  this.bc_1 = true;
+  var wasOpen = this.xb_1;
   updateGate(this, frame);
-  if (!this.mb_1) {
-    this.lb_1 = Idle_instance;
-    this.pb_1 = null;
+  if (!this.xb_1) {
+    this.wb_1 = Idle_instance;
+    this.ac_1 = null;
     return null;
   }
   var onsetHop = findOnset(this, frame, !wasOpen);
   if (!(onsetHop == null)) {
-    this.ob_1 = onsetHop;
-    this.lb_1 = new Pending(onsetHop, frameAt(this, onsetHop).e7_1);
+    this.zb_1 = onsetHop;
+    this.wb_1 = new Pending(onsetHop, frameAt(this, onsetHop).e7_1);
   }
-  var current = this.lb_1;
+  var current = this.wb_1;
   var tmp;
   if (current instanceof Pending) {
     tmp = processPending(this, current, frame);
@@ -1636,15 +1742,15 @@ protoOf(Segmenter).tb = function (frame) {
   return tmp;
 };
 function PitchEstimate(f0Hz, confidence) {
-  this.ma_1 = f0Hz;
-  this.na_1 = confidence;
+  this.pa_1 = f0Hz;
+  this.qa_1 = confidence;
 }
 protoOf(PitchEstimate).toString = function () {
-  return 'PitchEstimate(f0Hz=' + this.ma_1 + ', confidence=' + this.na_1 + ')';
+  return 'PitchEstimate(f0Hz=' + this.pa_1 + ', confidence=' + this.qa_1 + ')';
 };
 protoOf(PitchEstimate).hashCode = function () {
-  var result = this.ma_1 == null ? 0 : getNumberHashCode(this.ma_1);
-  result = imul(result, 31) + getNumberHashCode(this.na_1) | 0;
+  var result = this.pa_1 == null ? 0 : getNumberHashCode(this.pa_1);
+  result = imul(result, 31) + getNumberHashCode(this.qa_1) | 0;
   return result;
 };
 protoOf(PitchEstimate).equals = function (other) {
@@ -1652,22 +1758,22 @@ protoOf(PitchEstimate).equals = function (other) {
     return true;
   if (!(other instanceof PitchEstimate))
     return false;
-  if (!equals(this.ma_1, other.ma_1))
+  if (!equals(this.pa_1, other.pa_1))
     return false;
-  if (!equals(this.na_1, other.na_1))
+  if (!equals(this.qa_1, other.qa_1))
     return false;
   return true;
 };
 function computeDifference($this, x) {
   var inductionVariable = 0;
-  var last = $this.x9_1 + 1 | 0;
+  var last = $this.aa_1 + 1 | 0;
   if (inductionVariable <= last)
     do {
       var tau = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
       var sum = 0.0;
       var inductionVariable_0 = 0;
-      var last_0 = $this.v9_1;
+      var last_0 = $this.y9_1;
       if (inductionVariable_0 < last_0)
         do {
           var j = inductionVariable_0;
@@ -1676,75 +1782,75 @@ function computeDifference($this, x) {
           sum = sum + delta * delta;
         }
          while (inductionVariable_0 < last_0);
-      $this.y9_1[tau] = sum;
+      $this.ba_1[tau] = sum;
     }
      while (!(tau === last));
 }
 function computeCumulativeMeanNormalized($this) {
-  $this.z9_1[0] = 1.0;
+  $this.ca_1[0] = 1.0;
   var running = 0.0;
   var inductionVariable = 1;
-  var last = $this.x9_1 + 1 | 0;
+  var last = $this.aa_1 + 1 | 0;
   if (inductionVariable <= last)
     do {
       var tau = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      running = running + $this.y9_1[tau];
-      $this.z9_1[tau] = running === 0.0 ? 1.0 : $this.y9_1[tau] * tau / running;
+      running = running + $this.ba_1[tau];
+      $this.ca_1[tau] = running === 0.0 ? 1.0 : $this.ba_1[tau] * tau / running;
     }
      while (!(tau === last));
 }
 function pickLag($this) {
-  var tau = $this.w9_1;
-  while (tau <= $this.x9_1 && $this.z9_1[tau] >= $this.t9_1.z7_1) {
+  var tau = $this.z9_1;
+  while (tau <= $this.aa_1 && $this.ca_1[tau] >= $this.w9_1.z7_1) {
     tau = tau + 1 | 0;
   }
-  if (tau <= $this.x9_1) {
+  if (tau <= $this.aa_1) {
     var best = tau;
-    while (tau <= $this.x9_1 && $this.z9_1[tau] < $this.t9_1.z7_1) {
-      if ($this.z9_1[tau] < $this.z9_1[best])
+    while (tau <= $this.aa_1 && $this.ca_1[tau] < $this.w9_1.z7_1) {
+      if ($this.ca_1[tau] < $this.ca_1[best])
         best = tau;
       tau = tau + 1 | 0;
     }
     return best;
   }
-  var best_0 = $this.w9_1;
-  var inductionVariable = $this.w9_1;
-  var last = $this.x9_1;
+  var best_0 = $this.z9_1;
+  var inductionVariable = $this.z9_1;
+  var last = $this.aa_1;
   if (inductionVariable <= last)
     do {
       var t = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      if ($this.z9_1[t] < $this.z9_1[best_0])
+      if ($this.ca_1[t] < $this.ca_1[best_0])
         best_0 = t;
     }
      while (!(t === last));
-  return $this.z9_1[best_0] >= 1.0 ? null : best_0;
+  return $this.ca_1[best_0] >= 1.0 ? null : best_0;
 }
 function parabolicLag($this, lag) {
   if (lag <= 1)
     return lag;
-  var left = $this.z9_1[lag - 1 | 0];
-  var center = $this.z9_1[lag];
-  var right = $this.z9_1[lag + 1 | 0];
+  var left = $this.ca_1[lag - 1 | 0];
+  var center = $this.ca_1[lag];
+  var right = $this.ca_1[lag + 1 | 0];
   var denominator = left - 2 * center + right;
   if (denominator === 0.0)
     return lag;
   return lag + 0.5 * (left - right) / denominator;
 }
 function YinDetector(config) {
-  this.t9_1 = config;
-  this.u9_1 = this.t9_1.y7_1;
-  this.v9_1 = this.u9_1 / 2 | 0;
-  this.w9_1 = coerceAtLeast(numberToInt(this.t9_1.s7_1 / this.t9_1.b8_1), 2);
-  this.x9_1 = numberToInt(this.t9_1.s7_1 / this.t9_1.a8_1) + 1 | 0;
-  this.y9_1 = new Float64Array(this.x9_1 + 2 | 0);
-  this.z9_1 = new Float64Array(this.x9_1 + 2 | 0);
+  this.w9_1 = config;
+  this.x9_1 = this.w9_1.y7_1;
+  this.y9_1 = this.x9_1 / 2 | 0;
+  this.z9_1 = coerceAtLeast(numberToInt(this.w9_1.s7_1 / this.w9_1.b8_1), 2);
+  this.aa_1 = numberToInt(this.w9_1.s7_1 / this.w9_1.a8_1) + 1 | 0;
+  this.ba_1 = new Float64Array(this.aa_1 + 2 | 0);
+  this.ca_1 = new Float64Array(this.aa_1 + 2 | 0);
 }
-protoOf(YinDetector).aa = function (samples) {
+protoOf(YinDetector).da = function (samples) {
   // Inline function 'kotlin.require' call
-  if (!(samples.length === this.u9_1)) {
-    var message = 'YIN expects a window of ' + this.u9_1 + ' samples, got ' + samples.length;
+  if (!(samples.length === this.x9_1)) {
+    var message = 'YIN expects a window of ' + this.x9_1 + ' samples, got ' + samples.length;
     throw IllegalArgumentException_init_$Create$(toString(message));
   }
   computeDifference(this, samples);
@@ -1757,9 +1863,9 @@ protoOf(YinDetector).aa = function (samples) {
     tmp = tmp0_elvis_lhs;
   }
   var lag = tmp;
-  var confidence = coerceIn_0(1.0 - this.z9_1[lag], 0.0, 1.0);
-  var f0Hz = this.t9_1.s7_1 / parabolicLag(this, lag);
-  var inRange = f0Hz >= this.t9_1.a8_1 && f0Hz <= this.t9_1.b8_1;
+  var confidence = coerceIn_0(1.0 - this.ca_1[lag], 0.0, 1.0);
+  var f0Hz = this.w9_1.s7_1 / parabolicLag(this, lag);
+  var inRange = f0Hz >= this.w9_1.a8_1 && f0Hz <= this.w9_1.b8_1;
   return new PitchEstimate(inRange ? f0Hz : null, confidence);
 };
 function _Pitch___init__impl__oe7ws9(midi) {
@@ -1774,17 +1880,49 @@ function _Pitch___init__impl__oe7ws9(midi) {
 function _Pitch___get_midi__impl__3f0xy9($this) {
   return $this;
 }
+function Pitch__compareTo_impl_btgz8z($this, other) {
+  return compareTo(_Pitch___get_midi__impl__3f0xy9($this), _Pitch___get_midi__impl__3f0xy9(other));
+}
+function Pitch__compareTo_impl_btgz8z_0($this, other) {
+  return Pitch__compareTo_impl_btgz8z($this.fc_1, other instanceof Pitch ? other.fc_1 : THROW_CCE());
+}
+function Companion_2() {
+}
+var Companion_instance_2;
+function Companion_getInstance_2() {
+  return Companion_instance_2;
+}
 function Pitch__toString_impl_h9tl9d($this) {
   return 'Pitch(midi=' + $this + ')';
 }
 function Pitch__hashCode_impl_4hcbji($this) {
   return $this;
 }
-function get_WEB_CONFIG() {
-  _init_properties_Esporta_kt__dht7fk();
-  return WEB_CONFIG;
+function Pitch__equals_impl_ri917y($this, other) {
+  if (!(other instanceof Pitch))
+    return false;
+  if (!($this === other.fc_1))
+    return false;
+  return true;
 }
-var WEB_CONFIG;
+function Pitch(midi) {
+  this.fc_1 = midi;
+}
+protoOf(Pitch).gc = function (other) {
+  return Pitch__compareTo_impl_btgz8z(this.fc_1, other);
+};
+protoOf(Pitch).a = function (other) {
+  return Pitch__compareTo_impl_btgz8z_0(this, other);
+};
+protoOf(Pitch).toString = function () {
+  return Pitch__toString_impl_h9tl9d(this.fc_1);
+};
+protoOf(Pitch).hashCode = function () {
+  return Pitch__hashCode_impl_4hcbji(this.fc_1);
+};
+protoOf(Pitch).equals = function (other) {
+  return Pitch__equals_impl_ri917y(this.fc_1, other);
+};
 function get_FREQUENZA() {
   _init_properties_Esporta_kt__dht7fk();
   return FREQUENZA;
@@ -1801,9 +1939,9 @@ function get_finder() {
 }
 var finder;
 function Ascolto() {
-  this.ub_1 = new FeatureExtractor(get_WEB_CONFIG());
-  this.vb_1 = new Segmenter(get_WEB_CONFIG());
-  this.wb_1 = new HeldNote(get_WEB_CONFIG());
+  this.hc_1 = new FeatureExtractor(get_WEB_CONFIG());
+  this.ic_1 = new Segmenter(get_WEB_CONFIG());
+  this.jc_1 = new HeldNote(get_WEB_CONFIG());
   this.livello = 0.0;
   this.rumore = 0.0;
   this.altezza = NaN;
@@ -1811,40 +1949,44 @@ function Ascolto() {
   this.nota = 0;
   this.attacco = 0;
   this.sicurezza = 0.0;
+  this.corregge = false;
 }
-protoOf(Ascolto).xb = function () {
+protoOf(Ascolto).kc = function () {
   return this.livello;
 };
-protoOf(Ascolto).yb = function () {
+protoOf(Ascolto).lc = function () {
   return this.rumore;
 };
-protoOf(Ascolto).zb = function () {
+protoOf(Ascolto).mc = function () {
   return this.altezza;
 };
-protoOf(Ascolto).ac = function () {
+protoOf(Ascolto).nc = function () {
   return this.tenuta;
 };
-protoOf(Ascolto).bc = function () {
+protoOf(Ascolto).oc = function () {
   return this.nota;
 };
-protoOf(Ascolto).cc = function () {
+protoOf(Ascolto).pc = function () {
   return this.attacco;
 };
-protoOf(Ascolto).dc = function () {
+protoOf(Ascolto).qc = function () {
   return this.sicurezza;
 };
+protoOf(Ascolto).rc = function () {
+  return this.corregge;
+};
 protoOf(Ascolto).senti = function (blocco) {
-  var frame = this.ub_1.h9(blocco);
-  var event = this.vb_1.tb(frame);
+  var frame = this.hc_1.k9(blocco);
+  var event = this.ic_1.ec(frame);
   this.livello = frame.e7_1;
   var tmp = this;
-  var tmp0_elvis_lhs = this.vb_1.sb();
+  var tmp0_elvis_lhs = this.ic_1.dc();
   tmp.rumore = tmp0_elvis_lhs == null ? frame.e7_1 : tmp0_elvis_lhs;
-  var loud = this.vb_1.qb_1 && this.livello >= this.rumore + get_WEB_CONFIG().b9_1;
-  var hz = frame.g7_1.ma_1;
+  var loud = this.ic_1.bc_1 && this.livello >= this.rumore + get_WEB_CONFIG().e9_1;
+  var hz = frame.g7_1.pa_1;
   var tmp_0 = this;
   var tmp_1;
-  if (!(hz == null) && loud && frame.g7_1.na_1 >= get_WEB_CONFIG().a9_1) {
+  if (!(hz == null) && loud && frame.g7_1.qa_1 >= get_WEB_CONFIG().d9_1) {
     // Inline function 'kotlin.math.log2' call
     var x = hz / 440.0;
     tmp_1 = 69 + 12 * log2(x);
@@ -1853,13 +1995,14 @@ protoOf(Ascolto).senti = function (blocco) {
   }
   tmp_0.altezza = tmp_1;
   var tmp_2 = this;
-  var tmp1_elvis_lhs = this.wb_1.la(frame, loud);
+  var tmp1_elvis_lhs = this.jc_1.oa(frame, loud);
   tmp_2.tenuta = tmp1_elvis_lhs == null ? NaN : tmp1_elvis_lhs;
   if (event == null)
     return false;
-  this.nota = _Pitch___get_midi__impl__3f0xy9(event.oa_1);
-  this.attacco = event.qa_1;
-  this.sicurezza = event.ra_1;
+  this.nota = _Pitch___get_midi__impl__3f0xy9(event.ra_1);
+  this.attacco = event.ta_1;
+  this.sicurezza = event.ua_1;
+  this.corregge = event.va_1;
   return true;
 };
 function clic() {
@@ -1915,9 +2058,8 @@ var properties_initialized_Esporta_kt_4zrcua;
 function _init_properties_Esporta_kt__dht7fk() {
   if (!properties_initialized_Esporta_kt_4zrcua) {
     properties_initialized_Esporta_kt_4zrcua = true;
-    WEB_CONFIG = new PipelineConfig(VOID, VOID, VOID, VOID, VOID, 10);
     FREQUENZA = get_WEB_CONFIG().s7_1;
-    BLOCCO = get_WEB_CONFIG().g9();
+    BLOCCO = get_WEB_CONFIG().j9();
     finder = new ClickFinder(get_WEB_CONFIG().s7_1);
   }
 }
@@ -1928,6 +2070,7 @@ Companion_instance_0 = new Companion_0();
 Idle_instance = new Idle();
 Tail_instance = new Tail();
 Companion_instance_1 = new Companion_1();
+Companion_instance_2 = new Companion_2();
 //endregion
 //region block: exports
 var FREQUENZA_0 = {get: get_FREQUENZA};

@@ -6,16 +6,13 @@ import geco.ascolto.Click
 import geco.ascolto.ClickFinder
 import geco.ascolto.FeatureExtractor
 import geco.ascolto.HeldNote
-import geco.ascolto.PipelineConfig
 import geco.ascolto.Segmenter
+import geco.ascolto.WEB_CONFIG
 import geco.ascolto.align
 import geco.ascolto.assignToBeats
 import geco.ascolto.progress
 import geco.musica.A4_HZ
 import kotlin.math.log2
-
-/** I valori dell'ascolto per il browser. */
-internal val WEB_CONFIG = PipelineConfig(clickLowPassOrder = 10)
 
 /** Ciò che la pagina legge dopo ogni blocco di 10 ms. Le altezze sono in semitoni MIDI con i decimali, NaN se non c'è nota. */
 @JsExport
@@ -34,6 +31,9 @@ class Ascolto {
     var attacco = 0; private set
     var sicurezza = 0.0; private set
 
+    /** Vero se l'ultima nota prende il posto della precedente, letta un'ottava troppo alta. */
+    var corregge = false; private set
+
     fun senti(blocco: FloatArray): Boolean {
         val frame = features.process(blocco)
         val event = segmenter.process(frame)
@@ -47,6 +47,7 @@ class Ascolto {
         nota = event.pitch.midi
         attacco = event.onsetHop
         sicurezza = event.confidence
+        corregge = event.replacesLast
         return true
     }
 }

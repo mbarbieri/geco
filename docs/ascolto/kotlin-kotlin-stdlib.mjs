@@ -37,16 +37,6 @@ if (typeof Array.prototype.fill === 'undefined') {
     Object.defineProperty(TypedArray.prototype, 'fill', {value: Array.prototype.fill});
   }
 });
-if (typeof Math.log10 === 'undefined') {
-  Math.log10 = function (x) {
-    return Math.log(x) * Math.LOG10E;
-  };
-}
-if (typeof Math.log2 === 'undefined') {
-  Math.log2 = function (x) {
-    return Math.log(x) * Math.LOG2E;
-  };
-}
 if (typeof Math.clz32 === 'undefined') {
   Math.clz32 = function (log, LN2) {
     return function (x) {
@@ -57,6 +47,16 @@ if (typeof Math.clz32 === 'undefined') {
       return 31 - (log(asUint) / LN2 | 0) | 0; // the "| 0" acts like math.floor
     };
   }(Math.log, Math.LN2);
+}
+if (typeof Math.log2 === 'undefined') {
+  Math.log2 = function (x) {
+    return Math.log(x) * Math.LOG2E;
+  };
+}
+if (typeof Math.log10 === 'undefined') {
+  Math.log10 = function (x) {
+    return Math.log(x) * Math.LOG10E;
+  };
 }
 //endregion
 //region block: imports
@@ -84,12 +84,12 @@ initMetadataForClass(AbstractCollection, 'AbstractCollection', VOID, VOID, [Coll
 initMetadataForClass(AbstractMutableCollection, 'AbstractMutableCollection', VOID, AbstractCollection, [Collection]);
 initMetadataForClass(IteratorImpl, 'IteratorImpl');
 initMetadataForClass(ListIteratorImpl, 'ListIteratorImpl', VOID, IteratorImpl);
-initMetadataForClass(AbstractMutableList, 'AbstractMutableList', VOID, AbstractMutableCollection, [KtList, Collection]);
-initMetadataForClass(AbstractMutableSet, 'AbstractMutableSet', VOID, AbstractMutableCollection, [Collection, KtSet]);
+initMetadataForClass(AbstractMutableList, 'AbstractMutableList', VOID, AbstractMutableCollection, [Collection, KtList]);
+initMetadataForClass(AbstractMutableSet, 'AbstractMutableSet', VOID, AbstractMutableCollection, [KtSet, Collection]);
 initMetadataForCompanion(Companion_1);
 initMetadataForInterface(RandomAccess, 'RandomAccess');
-initMetadataForClass(ArrayList, 'ArrayList', ArrayList_init_$Create$, AbstractMutableList, [KtList, Collection, RandomAccess]);
-initMetadataForClass(HashSet, 'HashSet', HashSet_init_$Create$, AbstractMutableSet, [Collection, KtSet]);
+initMetadataForClass(ArrayList, 'ArrayList', ArrayList_init_$Create$, AbstractMutableList, [Collection, KtList, RandomAccess]);
+initMetadataForClass(HashSet, 'HashSet', HashSet_init_$Create$, AbstractMutableSet, [KtSet, Collection]);
 initMetadataForCompanion(Companion_2);
 initMetadataForClass(Itr, 'Itr');
 initMetadataForClass(KeysItr, 'KeysItr', VOID, Itr);
@@ -132,7 +132,7 @@ function containsAllEntries(m) {
 }
 initMetadataForInterface(InternalMap, 'InternalMap');
 initMetadataForClass(InternalHashMap, 'InternalHashMap', InternalHashMap_init_$Create$, VOID, [InternalMap]);
-initMetadataForClass(LinkedHashSet, 'LinkedHashSet', LinkedHashSet_init_$Create$, HashSet, [Collection, KtSet]);
+initMetadataForClass(LinkedHashSet, 'LinkedHashSet', LinkedHashSet_init_$Create$, HashSet, [KtSet, Collection]);
 initMetadataForClass(Exception, 'Exception', Exception_init_$Create$, Error);
 initMetadataForClass(RuntimeException, 'RuntimeException', RuntimeException_init_$Create$, Exception);
 initMetadataForClass(UnsupportedOperationException, 'UnsupportedOperationException', UnsupportedOperationException_init_$Create$, RuntimeException);
@@ -1354,6 +1354,11 @@ function getSymbolWeakMap() {
 }
 var symbolMap;
 var symbolWeakMap;
+function boxIntrinsic(x) {
+  // Inline function 'kotlin.error' call
+  var message = 'Should be lowered';
+  throw IllegalStateException_init_$Create$_0(toString_1(message));
+}
 function unboxIntrinsic(x) {
   // Inline function 'kotlin.error' call
   var message = 'Should be lowered';
@@ -3996,6 +4001,7 @@ export {
   ArrayList_init_$Create$ as ArrayList_init_$Create$37gc04va6yfo2,
   IllegalArgumentException_init_$Create$_0 as IllegalArgumentException_init_$Create$i4126l9nkbuo,
   NoSuchElementException_init_$Create$ as NoSuchElementException_init_$Create$3vc5gjbsu98p9,
+  Collection as Collection1k04j3hzsbod0,
   arrayCopy as arrayCopytctsywo3h7gj,
   asReversed as asReversed2y2qzr7vrqd5,
   average as average1u332mxgzjdwv,
@@ -4023,6 +4029,7 @@ export {
   initMetadataForClass as initMetadataForClassbxx6q50dy2s7,
   initMetadataForCompanion as initMetadataForCompanion1wyw17z38v6ac,
   initMetadataForObject as initMetadataForObject1cxne3s9w65el,
+  isInterface as isInterface3d6p8outrmvmk,
   numberRangeToNumber as numberRangeToNumber25vse2rgp6rs8,
   numberToInt as numberToInt1ygmcfwhs2fkq,
   objectCreate as objectCreate1ve4bgxiu4x98,
@@ -4039,7 +4046,9 @@ export {
   generateSequence as generateSequence118suk3hffuuw,
   takeWhile as takeWhile17zwcj046i086,
   toList_2 as toListx6x8nvfmvvht,
+  Comparable as Comparable198qfk8pnblz0,
   Enum as Enum3alwj03lh1n41,
+  THROW_CCE as THROW_CCE2g6jy02ryeudk,
   noWhenBranchMatchedException as noWhenBranchMatchedException2a6r7ubxgky5j,
 };
 //endregion
