@@ -46,7 +46,7 @@ function senti({ inizio, campioni, persi }) {
         registra.blocchi.push(campioni);
     }
     const prima = performance.now();
-    if (ascolto.senti(campioni)) postMessage({ nota: { midi: ascolto.nota, campione: primo + ascolto.attacco * BLOCCO, sicurezza: ascolto.sicurezza } });
+    if (ascolto.senti(campioni)) postMessage({ nota: { midi: ascolto.nota, campione: primo + ascolto.attacco * BLOCCO, sicurezza: ascolto.sicurezza, corregge: ascolto.corregge } });
     if (registra) costi.push(performance.now() - prima);
     postMessage({ stato: { campione: inizio, livello: ascolto.livello, rumore: ascolto.rumore, altezza: ascolto.altezza, tenuta: ascolto.tenuta, persi } });
     numero++;

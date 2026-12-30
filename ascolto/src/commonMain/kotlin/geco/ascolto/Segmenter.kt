@@ -10,9 +10,10 @@ import kotlin.math.roundToInt
  * One note the app heard, not yet judged (GLOSSARY: Note event).
  * [cents] is the offset of the confirming frames' median from [pitch], in −50..+50.
  * [onsetHop] is the hop of the onset that opened the note, on the pipeline's hop clock; Reaction time uses it.
+ * [replacesLast] means the previous event was this same note, read too high (see `octaveFixMs`).
  * [confidence] is the mean YIN confidence (1 − d′) of the frames that confirmed the note.
  */
-data class NoteEvent(val pitch: Pitch, val cents: Double, val onsetHop: Int, val confidence: Double)
+data class NoteEvent(val pitch: Pitch, val cents: Double, val onsetHop: Int, val confidence: Double, val replacesLast: Boolean = false)
 
 /**
  * The hybrid segmenter (ADR 0004): an onset opens a window,
@@ -44,9 +45,13 @@ class Segmenter(private val config: PipelineConfig) {
 
         class Pending(val onsetHop: Int, var peakDb: Double) : State {
             val pitchedFrames = ArrayList<Frame>()
+
+            /** The pitch is known but still wavers: from here on only a re-pluck moves the onset. */
+            var confirmed = false
         }
 
-        class Held(val pitch: Pitch, var peakDb: Double) : State {
+        class Held(val pitch: Pitch, var peakDb: Double, val onsetHop: Int, val emittedHop: Int) : State {
+            val lower = ArrayList<Frame>()
             var legato: LegatoCandidate? = null
         }
     }
@@ -60,6 +65,7 @@ class Segmenter(private val config: PipelineConfig) {
     private val minIoiHops = config.hops(config.minIoiMs)
     private val attackSkipHops = config.hops(config.attackSkipMs)
     private val pendingTimeoutHops = config.hops(config.pendingTimeoutMs)
+    private val octaveFixHops = config.hops(config.octaveFixMs)
     private val legatoConfirmHops = config.hops(config.legatoConfirmMs)
 
     /** Recent frames, oldest first: enough for the flux mean over fluxW3 + 1 hops and the re-pluck look-ahead. */
@@ -136,13 +142,11 @@ class Segmenter(private val config: PipelineConfig) {
         }
 
         if (!isFluxPeak(frame) || !ioiAllows(hop)) return null
-        return when (state) {
-            is State.Held, State.Tail -> {
-                if (queuedRepluckHop == null && hop >= 1) queuedRepluckHop = hop
-                null
-            }
-            is State.Pending, State.Idle -> hop
-        }
+        val current = state
+        val sounding = current is State.Held || current == State.Tail || (current is State.Pending && current.confirmed)
+        if (!sounding) return hop
+        if (queuedRepluckHop == null && hop >= 1) queuedRepluckHop = hop
+        return null
     }
 
     private fun ioiAllows(hop: Int): Boolean = hop - lastOnsetHop > minIoiHops
@@ -165,7 +169,9 @@ class Segmenter(private val config: PipelineConfig) {
         if (pending.pitchedFrames.size >= config.confirmFrames) {
             val window = pending.pitchedFrames.takeLast(config.confirmFrames)
             val midis = window.map { fractionalMidi(it) }
-            if ((midis.max() - midis.min()) * 100.0 <= config.confirmSpreadCents) {
+            val spreadCents = (midis.max() - midis.min()) * 100.0
+            if (spreadCents <= config.confirmSpreadCents) pending.confirmed = true
+            if (spreadCents <= (config.steadySpreadCents ?: config.confirmSpreadCents)) {
                 return emit(midis.sorted()[midis.size / 2], window, pending.onsetHop, pending.peakDb)
             }
         }
@@ -179,6 +185,7 @@ class Segmenter(private val config: PipelineConfig) {
             state = State.Tail
             return null
         }
+        fixOctave(held, frame)?.let { return it }
         if (!config.legatoEnabled || !isPitched(frame)) {
             held.legato = null
             return null
@@ -200,9 +207,18 @@ class Segmenter(private val config: PipelineConfig) {
         return emit(midi, candidate.frames, candidate.startHop, held.peakDb)
     }
 
+    private fun fixOctave(held: State.Held, frame: Frame): NoteEvent? {
+        if (frame.hop - held.emittedHop > octaveFixHops || !isPitched(frame)) return null
+        val midi = fractionalMidi(frame)
+        if (held.pitch.midi - midi.roundToInt() !in config.legatoIgnoredJumpSemitones) return null
+        held.lower += frame
+        if (held.lower.size < config.octaveFixFrames || held.lower.any { fractionalMidi(it).roundToInt() != midi.roundToInt() }) return null
+        return emit(midi, held.lower, held.onsetHop, held.peakDb).copy(replacesLast = true)
+    }
+
     private fun emit(midi: Double, confirming: List<Frame>, onsetHop: Int, peakDb: Double): NoteEvent {
         val pitch = Pitch(midi.roundToInt())
-        state = State.Held(pitch, peakDb)
+        state = State.Held(pitch, peakDb, onsetHop, emittedHop = recent.last().hop)
         return NoteEvent(
             pitch = pitch,
             cents = (midi - pitch.midi) * 100.0,

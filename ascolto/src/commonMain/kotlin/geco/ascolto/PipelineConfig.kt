@@ -62,6 +62,15 @@ data class PipelineConfig(
     val legatoConfirmMs: Double = 80.0,
     val legatoIgnoredJumpSemitones: Set<Int> = setOf(12, 19, 24),
 
+    // Segmenter: steadiness. Once a note could be confirmed, it is emitted only when `confirmFrames` pitched frames lie within
+    // this many cents: the noise of the fingers has a pitch too, but it wavers. Fretta emits at once: null leaves it out.
+    val steadySpreadCents: Double? = null,
+
+    // Segmenter: octave correction. YIN can read the attack of a wound string 12, 19 or 24 semitones high and then settle.
+    // A drop by one of those jumps, this soon after the note, replaces the note. Fretta has none: 0 leaves it out.
+    val octaveFixMs: Double = 0.0,
+    val octaveFixFrames: Int = 3,
+
     // Tuner. Its noise floor follows the gate's rule (percentile, window, calibration above).
     val tunerMinConfidence: Double = 0.70,
     val tunerLevelMarginDb: Double = 12.0,
@@ -95,3 +104,9 @@ data class PipelineConfig(
     /** Number of hops in [ms], rounded to the nearest hop. */
     fun hops(ms: Double): Int = (ms / hopMs).roundToInt()
 }
+
+/**
+ * I valori dell'ascolto per il browser, regolati sulle registrazioni di Fretta e su quelle fatte in Chrome su un telefono.
+ * La variazione ammessa è più stretta che in Fretta: Chrome sente anche i rumori delle dita, che oscillano più di una nota.
+ */
+val WEB_CONFIG = PipelineConfig(clickLowPassOrder = 10, steadySpreadCents = 15.0, octaveFixMs = 200.0)

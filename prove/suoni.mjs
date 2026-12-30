@@ -17,7 +17,7 @@ function leggi(nome) {
 export function attacchi(campioni) {
     const ascolto = new Ascolto(), note = [];
     for (let i = 0; i + BLOCCO <= campioni.length; i += BLOCCO)
-        if (ascolto.senti(Float32Array.from(campioni.subarray(i, i + BLOCCO), (x) => x / 32768))) note.push({ midi: ascolto.nota, campione: ascolto.attacco * BLOCCO });
+        if (ascolto.senti(Float32Array.from(campioni.subarray(i, i + BLOCCO), (x) => x / 32768))) { if (ascolto.corregge) note.pop(); note.push({ midi: ascolto.nota, campione: ascolto.attacco * BLOCCO }); }
     return note;
 }
 

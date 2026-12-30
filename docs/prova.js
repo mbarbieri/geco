@@ -240,7 +240,10 @@ function ricevi({ data }) {
         ultimoStato = data.stato;
         if (inCorso && !inCorso.chiusa) inCorso.prova.stato?.(inCorso, data.stato);
     }
-    if (data.nota && inCorso && !inCorso.chiusa) inCorso.prova.nota?.(inCorso, data.nota);
+    if (data.nota && inCorso && !inCorso.chiusa) {
+        if (data.nota.corregge) inCorso.note?.pop();
+        inCorso.prova.nota?.(inCorso, data.nota);
+    }
     if (data.clic && inCorso) {
         inCorso.sentiti?.push(data.clic);
         inCorso.prova.clic?.(inCorso);
@@ -387,7 +390,7 @@ function salva() {
         files[`${id}.wav`] = wav(registrazione, FREQUENZA);
         prove[id] = resto;
     }
-    files["prove.json"] = new TextEncoder().encode(JSON.stringify({ versione: 1, quando: new Date().toISOString(), ...dati(), prove }, null, 1));
+    files["prove.json"] = new TextEncoder().encode(JSON.stringify({ versione: 2, quando: new Date().toISOString(), ...dati(), prove }, null, 1));
     const link = document.createElement("a");
     link.href = URL.createObjectURL(zip(files));
     link.download = `prova-ascolto-${new Date().toISOString().slice(0, 16).replace(/[T:]/g, "-")}.zip`;
