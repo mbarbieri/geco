@@ -1,7 +1,7 @@
 // L'ascolto gira qui, lontano dalla pagina: se lo schermo rallenta, l'audio non ne risente.
 import * as modulo from "./ascolto/ascolto.mjs";
 
-const { Ascolto, cercaClic } = modulo;
+const { Accordi, Ascolto, cercaClic, confrontaTriade } = modulo;
 const BLOCCO = modulo.BLOCCO.get(), FREQUENZA = modulo.FREQUENZA.get(); // Kotlin esporta le costanti così.
 
 const RICERCA = 0.6 * FREQUENZA; // Il ritardo più lungo che si cerca la prima volta.
@@ -15,6 +15,7 @@ let numero = 0;
 let clic = [];
 let ritardo = null;
 let costi = [];
+let accordi = null; // { ascolto, attesa } quando la pagina aspetta una triade
 
 onmessage = ({ data }) => {
     if (data.porta) data.porta.onmessage = ({ data: blocco }) => senti(blocco);
@@ -26,8 +27,10 @@ onmessage = ({ data }) => {
         clic = [];
         ritardo = null;
         costi = [];
+        accordi = null;
         registra = { inizio: -1, blocchi: [] };
     }
+    if (data.triade) accordi = { ascolto: new Accordi(), attesa: data.triade };
     if (data.clic) clic.push(...data.clic);
     if (data.finisci && registra) {
         const audio = new Int16Array(registra.blocchi.length * BLOCCO);
@@ -47,6 +50,14 @@ function senti({ inizio, campioni, persi }) {
     }
     const prima = performance.now();
     if (ascolto.senti(campioni)) postMessage({ nota: { midi: ascolto.nota, campione: primo + ascolto.attacco * BLOCCO, sicurezza: ascolto.sicurezza, corregge: ascolto.corregge } });
+    // Un accordo si giudica una volta: poi si aspetta che la pagina chieda il prossimo.
+    const suono = accordi?.ascolto.senti(campioni, ascolto.livello, ascolto.rumore);
+    if (suono) {
+        const attesa = accordi.attesa, da = performance.now();
+        accordi = null;
+        const esito = confrontaTriade(suono, Int32Array.from(attesa));
+        postMessage({ accordo: { ...esito, attesa, campione: inizio + BLOCCO - suono.length, calcoloMs: performance.now() - da } });
+    }
     if (registra) costi.push(performance.now() - prima);
     postMessage({ stato: { campione: inizio, livello: ascolto.livello, rumore: ascolto.rumore, altezza: ascolto.altezza, tenuta: ascolto.tenuta, persi } });
     numero++;

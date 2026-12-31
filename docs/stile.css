@@ -25,6 +25,7 @@ ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: col
 #prove .bene { background: #D5F2E8; color: #0A5748; }
 #prove .male { background: #FFE4D8; color: #7E2C0D; }
 .scheda { background: #FFF; border: 2px solid #D9E1F0; border-radius: 22px; padding: 14px 18px; }
+#manico svg { display: block; width: 100%; height: auto; }
 .riga { display: flex; justify-content: space-between; align-items: center; min-height: 84px; }
 #nota { font: 600 70px/1.1 Fredoka, system-ui, sans-serif; }
 #centesimi { font-weight: 700; font-size: 20px; }

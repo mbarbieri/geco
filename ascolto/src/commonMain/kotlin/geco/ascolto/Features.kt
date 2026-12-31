@@ -132,7 +132,7 @@ private fun semitoneFilterbank(sampleRate: Int, fftSize: Int, minHz: Double, max
 }
 
 /** In-place iterative radix-2 FFT. The size must be a power of two. */
-private fun fft(real: DoubleArray, imaginary: DoubleArray) {
+internal fun fft(real: DoubleArray, imaginary: DoubleArray) {
     val n = real.size
     var j = 0
     for (i in 1 until n) {
