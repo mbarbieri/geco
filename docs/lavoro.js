@@ -15,7 +15,7 @@ let numero = 0;
 let clic = [];
 let ritardo = null;
 let costi = [];
-let accordi = null; // { ascolto, attesa } quando la pagina aspetta una triade
+let accordi = null; // { ascolto, attesa }; attesa è null quando la pagina non aspetta una triade
 
 onmessage = ({ data }) => {
     if (data.porta) data.porta.onmessage = ({ data: blocco }) => senti(blocco);
@@ -28,9 +28,12 @@ onmessage = ({ data }) => {
         ritardo = null;
         costi = [];
         accordi = null;
-        registra = { inizio: -1, blocchi: [] };
+        registra = { inizio: -1, blocchi: [], quieti: 0, coda: [] };
     }
-    if (data.triade) accordi = { ascolto: new Accordi(), attesa: data.triade };
+    if (data.triade) {
+        accordi?.ascolto.riparti();
+        accordi = { ascolto: accordi?.ascolto ?? new Accordi(), attesa: data.triade };
+    }
     if (data.clic) clic.push(...data.clic);
     if (data.finisci && registra) {
         const audio = new Int16Array(registra.blocchi.length * BLOCCO);
@@ -46,22 +49,36 @@ function senti({ inizio, campioni, persi }) {
     if (primo < 0) primo = inizio;
     if (registra) {
         if (registra.inizio < 0) registra.inizio = inizio;
-        registra.blocchi.push(campioni);
+        if (!accordi) registra.blocchi.push(campioni);
     }
     const prima = performance.now();
     if (ascolto.senti(campioni)) postMessage({ nota: { midi: ascolto.nota, campione: primo + ascolto.attacco * BLOCCO, sicurezza: ascolto.sicurezza, corregge: ascolto.corregge } });
+    if (registra && accordi) registraSuoni(campioni);
     // Un accordo si giudica una volta: poi si aspetta che la pagina chieda il prossimo.
-    const suono = accordi?.ascolto.senti(campioni, ascolto.livello, ascolto.rumore);
+    const suono = accordi?.attesa && accordi.ascolto.senti(campioni, ascolto.livello, ascolto.rumore);
     if (suono) {
-        const attesa = accordi.attesa, da = performance.now();
-        accordi = null;
+        const attesa = accordi.attesa, da = performance.now(), campione = registra ? registra.inizio + registra.blocchi.length * BLOCCO - suono.length : 0;
         const esito = confrontaTriade(suono, Int32Array.from(attesa));
-        postMessage({ accordo: { ...esito, attesa, campione: inizio + BLOCCO - suono.length, calcoloMs: performance.now() - da } });
+        // Un rumore che nessuna triade spiega non è una risposta: si continua ad aspettare.
+        if (esito.rumore) postMessage({ rumore: { campione, spiegato: esito.spiegato } });
+        else {
+            accordi.attesa = null;
+            postMessage({ accordo: { ...esito, attesa, campione, calcoloMs: performance.now() - da } });
+        }
     }
     if (registra) costi.push(performance.now() - prima);
     postMessage({ stato: { campione: inizio, livello: ascolto.livello, rumore: ascolto.rumore, altezza: ascolto.altezza, tenuta: ascolto.tenuta, persi } });
     numero++;
     if (registra) trovaClic(inizio + BLOCCO);
+}
+
+/** Gli accordi si aspettano senza limite: del silenzio lungo si tiene solo l'ultimo mezzo secondo, così il file resta piccolo. */
+function registraSuoni(campioni) {
+    registra.quieti = ascolto.livello < ascolto.rumore + 6 ? registra.quieti + 1 : 0;
+    registra.coda.push(campioni);
+    if (registra.quieti > 100) { if (registra.coda.length > 50) registra.coda.shift(); return; }
+    registra.blocchi.push(...registra.coda);
+    registra.coda = [];
 }
 
 function trovaClic(fine) {

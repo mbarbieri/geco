@@ -207,6 +207,9 @@ class AscoltoTest {
         val other = triads.flatMap { t -> triads.filter { o -> o.map { it % 12 }.toSet() != t.map { it % 12 }.toSet() }.map { judge.judge(strum(it, random), t) } }
         val missing = triads.flatMap { t -> (0..2).map { i -> judge.judge(strum(t.filterIndexed { j, _ -> j != i }, random), t) } }
         fun count(name: String, list: List<TriadResult>) = list.count { it.correct }.also { println("triadi $name: accettate $it su ${list.size}") }
+        val chords = (right + moved + other + missing).map { it.explained }.sorted()
+        println("    spiegato dagli accordi: minimo ${"%.2f".format(chords.first())}, 5% ${"%.2f".format(chords[chords.size / 20])}")
+        assertEquals(0, (right + moved + other).count { it.noise })
         assertTrue(count("giuste", right) >= right.size * 0.9)
         assertTrue(count("con una nota spostata", moved) <= moved.size * 0.05)
         assertTrue(count("altre", other) <= other.size * 0.02)
@@ -216,7 +219,9 @@ class AscoltoTest {
     @Test
     fun `una pennata si trova dal volume, anche se le tre corde partono una dopo l'altra`() {
         val random = Random(7)
-        val audio = FloatArray(RATE) { (random.nextFloat() - 0.5f) * 0.0006f } + strum(triads[0], random) + strum(triads[2], random)
+        // Tra i due accordi le dita si spostano: rumori brevi, più piano di una pennata, l'ultimo appena prima.
+        val fingers = FloatArray(RATE * 2) { i -> (random.nextFloat() - 0.5f) * if (i % 24_000 in 16_000..17_500) 0.02f else 0.0006f }
+        val audio = FloatArray(RATE) { (random.nextFloat() - 0.5f) * 0.0006f } + strum(triads[0], random) + fingers + strum(triads[2], random)
         val features = FeatureExtractor(config)
         val segmenter = Segmenter(config)
         val finder = StrumFinder(480)
@@ -226,8 +231,11 @@ class AscoltoTest {
             segmenter.process(frame)
             finder.add(block, frame.levelDb, segmenter.noiseFloorDb!!)
         }
-        assertEquals(2, found.size)
-        found.zip(listOf(triads[0], triads[2])) { sound, notes -> assertTrue(TriadJudge(RATE).judge(sound, notes).correct) }
+        val results = found.map { TriadJudge(RATE).judge(it, triads[2]) }
+        println("    spiegato: ${results.map { "%.2f".format(it.explained) }}")
+        assertEquals(listOf(triads[0], triads[2]), results.filter { !it.noise }.map { it.heard })
+        assertTrue(results.last().correct)
+        assertTrue(results.size > 2)
     }
 
     private companion object {

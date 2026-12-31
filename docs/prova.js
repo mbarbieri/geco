@@ -182,13 +182,14 @@ const altezze = ({ corde, tasti }) => corde.map((corda, i) => CORDE[corda] + tas
 
 PROVE.push({
     id: "accordi", titolo: "Accordi", durata: `Triadi in posizioni vicine, ${TRIADI.length} in tutto, prima sulle corde 3, 2 e 1 e poi sulle corde 4, 3 e 2.`,
-    spiega: "Suona solo le tre corde segnate, con una pennata, e lascia suonare. Quando cambia l’accordo smorza e suona il prossimo.",
+    spiega: "Prenditi il tempo che vuoi: aspetto finché non suoni. Poi una pennata sulle tre corde segnate, e lascia suonare.",
     comincia(p) {
-        p.passo = 0; p.tentativo = 1; p.accordi = [];
+        p.passo = 0; p.tentativo = 1; p.accordi = []; p.rumori = []; p.pausa = null; p.riuscito = false;
         $("altezza").hidden = true;
         $("manico").hidden = false;
         this.chiedi(p);
-        $("numeri").textContent = "Aspetta un secondo a corde ferme, poi suona.";
+        $("salta").hidden = false;
+        $("numeri").textContent = "Aspetta un secondo a corde ferme, poi suona quando vuoi.";
     },
     chiedi(p) {
         const t = TRIADI[p.passo];
@@ -203,13 +204,29 @@ PROVE.push({
         p.accordi.push({ passo: p.passo, tentativo: p.tentativo, ...t, ...esito, riuscito });
         const sentito = esito.manca && !esito.giusta ? "ne sento meno di tre" : [...esito.sentite].map(nome).join(", ");
         const testo = t.muta ? (riuscito ? "Sì, manca una nota." : "Mi è sembrato completo.") : riuscito ? "Giusto!" : esito.stesseNote && !esito.manca ? `Accordo giusto, ma in un’altra posizione: ${sentito}.` : `Non mi torna: ${sentito}.`;
-        const ripete = !riuscito && !t.muta && p.tentativo < 2;
-        $("numeri").textContent = `Accordo ${p.passo + 1} di ${TRIADI.length}\n${testo}${ripete ? " Suonalo ancora." : ""}`;
+        // Si va avanti solo con l'accordo giusto, o con «Salta».
+        const ripete = !riuscito && !t.muta;
+        $("numeri").textContent = `Accordo ${p.passo + 1} di ${TRIADI.length}\n${testo}${ripete ? " Riprova quando vuoi." : ""}`;
+        p.riuscito = !ripete;
         if (ripete) p.tentativo++; else { p.passo++; p.tentativo = 1; }
-        setTimeout(() => {
-            if (p !== inCorso || p.chiusa) return;
-            if (p.passo === TRIADI.length) finisci(p); else this.chiedi(p);
-        }, 1200);
+        clearTimeout(p.pausa);
+        p.pausa = setTimeout(() => this.prosegui(p), ripete ? 1200 : 2000);
+    },
+    rumore(p, r) {
+        p.rumori.push({ passo: p.passo, ...r });
+        $("numeri").textContent = `Accordo ${p.passo + 1} di ${TRIADI.length}\nHo sentito un rumore, non un accordo. Aspetto ancora.`;
+    },
+    prosegui(p) {
+        p.pausa = null;
+        if (p !== inCorso || p.chiusa) return;
+        if (p.passo === TRIADI.length) finisci(p); else this.chiedi(p);
+    },
+    salta(p) {
+        if (p.passo === TRIADI.length) return;
+        // Subito dopo un accordo giusto si è già passati al prossimo: basta non aspettare.
+        if (!p.pausa || !p.riuscito) { p.passo++; p.tentativo = 1; }
+        clearTimeout(p.pausa);
+        this.prosegui(p);
     },
     risultato(p) {
         const primi = p.accordi.filter((a) => a.tentativo === 1 && !a.muta), completi = TRIADI.filter((t) => !t.muta).length;
@@ -219,7 +236,7 @@ PROVE.push({
         return {
             passa: p.passo === TRIADI.length && giusti >= completi * 0.9,
             testo: `${giusti} accordi giusti su ${completi} alla prima pennata${stessi ? `, ${stessi} letti in un’altra posizione` : ""}. Corda mancante notata ${mute} volte su 2.${errori.length ? "\n" + errori.join("\n") : ""}`,
-            giusti, completi, stessi, mute, accordi: p.accordi,
+            giusti, completi, stessi, mute, accordi: p.accordi, rumori: p.rumori,
         };
     },
 });
@@ -241,7 +258,7 @@ function diagramma({ corde, tasti, muta }) {
 /** Con #accordi nell'indirizzo la pagina propone solo quella prova. */
 const MOSTRATE = location.hash === "#accordi" ? PROVE.filter((p) => p.id === "accordi") : PROVE;
 if (MOSTRATE.length === 1) {
-    $("invito").textContent = "Una prova di circa due minuti, per capire se questo telefono riconosce gli accordi. Appoggialo dove lo terresti per esercitarti.";
+    $("invito").textContent = "Una prova di qualche minuto, senza fretta, per capire se questo telefono riconosce gli accordi. Appoggialo dove lo terresti per esercitarti.";
     $("titolo-elenco").textContent = "La prova degli accordi";
 }
 
@@ -320,6 +337,7 @@ function ricevi({ data }) {
         if (data.nota.corregge) inCorso.note?.pop();
         inCorso.prova.nota?.(inCorso, data.nota);
     }
+    if (data.rumore && inCorso && !inCorso.chiusa) inCorso.prova.rumore?.(inCorso, data.rumore);
     if (data.accordo && inCorso && !inCorso.chiusa) inCorso.prova.accordo?.(inCorso, data.accordo);
     if (data.clic && inCorso) {
         inCorso.sentiti?.push(data.clic);
@@ -367,7 +385,7 @@ function avvia(prova) {
     lavoro.postMessage({ comincia: true });
     $("titolo").textContent = prova.id === "libero" ? prova.titolo : MOSTRATE.length > 1 ? `Prova ${PROVE.indexOf(prova) + 1} di ${PROVE.length}: ${prova.titolo.toLowerCase()}` : prova.titolo;
     $("spiega").textContent = prova.spiega;
-    $("curva").hidden = $("manico").hidden = true;
+    $("curva").hidden = $("manico").hidden = $("salta").hidden = true;
     $("altezza").hidden = false;
     $("ferma").textContent = prova.id === "note" || prova.id === "accordi" ? "Ho finito" : prova.id === "libero" ? "Torna alle prove" : "Ferma";
     prova.comincia(inCorso);
@@ -480,6 +498,7 @@ function salva() {
 $("accendi").onclick = accendi;
 $("libero").onclick = () => avvia(LIBERO);
 $("salva").onclick = salva;
+$("salta").onclick = () => { if (inCorso && !inCorso.chiusa) inCorso.prova.salta?.(inCorso); };
 $("ferma").onclick = () => {
     if (!inCorso) return;
     if (!["note", "accordi", "libero"].includes(inCorso.prova.id)) inCorso.annullata = "Prova fermata.";

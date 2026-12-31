@@ -59,6 +59,7 @@ class Ascolto {
 class Accordi {
     private val finder = StrumFinder(WEB_CONFIG.hopSamples)
     fun senti(blocco: FloatArray, livello: Double, rumore: Double): FloatArray? = finder.add(blocco, livello, rumore)
+    fun riparti() = finder.restart()
 }
 
 private val judge = TriadJudge(WEB_CONFIG.sampleRate)
@@ -75,6 +76,7 @@ fun confrontaTriade(audio: FloatArray, attesa: IntArray): dynamic {
     o.rapporto = r.ratio
     o.equilibrio = r.balance
     o.spiegato = r.explained
+    o.rumore = r.noise
     return o
 }
 

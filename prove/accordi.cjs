@@ -49,6 +49,11 @@ function attacchi() {
                 s.connect(ctx.mic); s.start(ctx.currentTime + n * 0.012, c.da, 1 * v);
             });
         };
+        window.rumore = () => {
+            const b = ctx.createBuffer(1, 1500, 48000), d = b.getChannelData(0);
+            for (let i = 0; i < d.length; i++) d[i] = (Math.random() - 0.5) * 0.03;
+            const s = new AudioBufferSourceNode(ctx, { buffer: b }); s.connect(ctx.mic); s.start();
+        };
         // Come in una lezione vera: a ogni domanda segue una pennata. Una volta sbaglia, e non suona le corde mute.
         const W = Worker;
         window.Worker = class extends W {
@@ -60,7 +65,11 @@ function attacchi() {
                 if (domande === 3) note[1] -= 1;
                 if (domande === 18) note.splice(1, 1);
                 if (domande === 19) note.splice(0, 1);
-                setTimeout(() => pennata(note), domande === 1 ? 1500 : 300);
+                // Una pausa lunga, prima con le dita che fanno rumore sulle corde e poi in silenzio: non deve contare come risposta.
+                if (domande === 6) for (let i = 1; i < 5; i++) setTimeout(() => rumore(), i * 700);
+                // Un accordo che non viene si salta.
+                if (domande === 8) { setTimeout(() => document.getElementById("salta").click(), 500); return; }
+                setTimeout(() => pennata(note), domande === 1 ? 1500 : domande === 6 ? 8000 : 300);
             }
         };
     }, { corde: attacchi(), FILE });
@@ -69,7 +78,7 @@ function attacchi() {
     await p.click("#accendi"); await p.click("#prove button");
     await p.waitForFunction(() => window.domande === 2); await p.screenshot({ path: `${out}/durante.png` });
     await p.waitForFunction(() => window.domande === 4); await p.screenshot({ path: `${out}/sbagliato.png` });
-    await p.waitForFunction(() => window.domande === 18); await p.screenshot({ path: `${out}/muta.png` });
+    await p.waitForFunction(() => window.domande === 18, null, { timeout: 120000 }); await p.screenshot({ path: `${out}/muta.png` });
     await p.waitForSelector("#elenco:not([hidden])", { timeout: 90000 });
     await p.screenshot({ path: `${out}/fine.png`, fullPage: true });
     console.log(await p.textContent("#prove li"));
