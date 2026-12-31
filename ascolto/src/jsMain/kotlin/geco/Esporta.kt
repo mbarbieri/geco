@@ -7,6 +7,8 @@ import geco.ascolto.ClickFinder
 import geco.ascolto.FeatureExtractor
 import geco.ascolto.HeldNote
 import geco.ascolto.Segmenter
+import geco.ascolto.StrumFinder
+import geco.ascolto.TriadJudge
 import geco.ascolto.WEB_CONFIG
 import geco.ascolto.align
 import geco.ascolto.assignToBeats
@@ -50,6 +52,30 @@ class Ascolto {
         corregge = event.replacesLast
         return true
     }
+}
+
+/** Gli accordi: [senti] dopo ogni blocco, e quando risponde un suono si giudica con [confrontaTriade]. */
+@JsExport
+class Accordi {
+    private val finder = StrumFinder(WEB_CONFIG.hopSamples)
+    fun senti(blocco: FloatArray, livello: Double, rumore: Double): FloatArray? = finder.add(blocco, livello, rumore)
+}
+
+private val judge = TriadJudge(WEB_CONFIG.sampleRate)
+
+/** Un oggetto semplice, per postMessage. */
+@JsExport
+fun confrontaTriade(audio: FloatArray, attesa: IntArray): dynamic {
+    val r = judge.judge(audio, attesa.toList())
+    val o = js("({})")
+    o.giusta = r.correct
+    o.stesseNote = r.sameNotes
+    o.manca = r.missing
+    o.sentite = r.heard.toTypedArray()
+    o.rapporto = r.ratio
+    o.equilibrio = r.balance
+    o.spiegato = r.explained
+    return o
 }
 
 @JsExport val FREQUENZA: Int = WEB_CONFIG.sampleRate

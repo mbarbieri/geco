@@ -169,6 +169,82 @@ const PROVE = [
     },
 ];
 
+// ---------- Accordi ----------
+
+/** Triadi in posizioni vicine: tasti dalla corda più grave alla più acuta. Con «muta» una corda non va suonata. */
+const TRIADI = [
+    ...[["Do", 5, 5, 3], ["La minore", 5, 5, 5], ["Fa", 5, 6, 5], ["Sol", 4, 3, 3], ["Re minore", 7, 6, 5], ["Sol", 4, 3, 3], ["Mi minore", 4, 5, 3], ["Do", 5, 5, 3]].map(([accordo, ...t]) => ({ accordo, corde: [3, 2, 1], tasti: t })),
+    ...[["Do", 5, 5, 5], ["La minore", 7, 5, 5], ["Fa", 7, 5, 6], ["Sol", 5, 4, 3], ["Re minore", 7, 7, 6], ["Sol", 5, 4, 3], ["Mi minore", 5, 4, 5], ["Do", 5, 5, 5]].map(([accordo, ...t]) => ({ accordo, corde: [4, 3, 2], tasti: t })),
+    { accordo: "Do", corde: [3, 2, 1], tasti: [5, 5, 3], muta: 2 },
+    { accordo: "Fa", corde: [4, 3, 2], tasti: [7, 5, 6], muta: 4 },
+];
+const altezze = ({ corde, tasti }) => corde.map((corda, i) => CORDE[corda] + tasti[i]);
+
+PROVE.push({
+    id: "accordi", titolo: "Accordi", durata: `Triadi in posizioni vicine, ${TRIADI.length} in tutto, prima sulle corde 3, 2 e 1 e poi sulle corde 4, 3 e 2.`,
+    spiega: "Suona solo le tre corde segnate, con una pennata, e lascia suonare. Quando cambia l’accordo smorza e suona il prossimo.",
+    comincia(p) {
+        p.passo = 0; p.tentativo = 1; p.accordi = [];
+        $("altezza").hidden = true;
+        $("manico").hidden = false;
+        this.chiedi(p);
+        $("numeri").textContent = "Aspetta un secondo a corde ferme, poi suona.";
+    },
+    chiedi(p) {
+        const t = TRIADI[p.passo];
+        $("compito").textContent = t.muta ? `${t.accordo}, ma senza suonare la corda ${t.muta}` : t.accordo;
+        $("manico").innerHTML = diagramma(t);
+        lavoro.postMessage({ triade: altezze(t) });
+    },
+    accordo(p, esito) {
+        const t = TRIADI[p.passo];
+        // Senza una corda, la risposta buona è accorgersene.
+        const riuscito = t.muta ? !esito.giusta : esito.giusta;
+        p.accordi.push({ passo: p.passo, tentativo: p.tentativo, ...t, ...esito, riuscito });
+        const sentito = esito.manca && !esito.giusta ? "ne sento meno di tre" : [...esito.sentite].map(nome).join(", ");
+        const testo = t.muta ? (riuscito ? "Sì, manca una nota." : "Mi è sembrato completo.") : riuscito ? "Giusto!" : esito.stesseNote && !esito.manca ? `Accordo giusto, ma in un’altra posizione: ${sentito}.` : `Non mi torna: ${sentito}.`;
+        const ripete = !riuscito && !t.muta && p.tentativo < 2;
+        $("numeri").textContent = `Accordo ${p.passo + 1} di ${TRIADI.length}\n${testo}${ripete ? " Suonalo ancora." : ""}`;
+        if (ripete) p.tentativo++; else { p.passo++; p.tentativo = 1; }
+        setTimeout(() => {
+            if (p !== inCorso || p.chiusa) return;
+            if (p.passo === TRIADI.length) finisci(p); else this.chiedi(p);
+        }, 1200);
+    },
+    risultato(p) {
+        const primi = p.accordi.filter((a) => a.tentativo === 1 && !a.muta), completi = TRIADI.filter((t) => !t.muta).length;
+        const giusti = primi.filter((a) => a.riuscito).length, stessi = primi.filter((a) => !a.riuscito && a.stesseNote && !a.manca).length;
+        const mute = p.accordi.filter((a) => a.muta && a.riuscito).length;
+        const errori = primi.filter((a) => !a.riuscito).map((a) => `${a.accordo} sulle corde ${a.corde.join(", ")}: ${a.manca ? "meno di tre note" : [...a.sentite].map(nome).join(", ")}`);
+        return {
+            passa: p.passo === TRIADI.length && giusti >= completi * 0.9,
+            testo: `${giusti} accordi giusti su ${completi} alla prima pennata${stessi ? `, ${stessi} letti in un’altra posizione` : ""}. Corda mancante notata ${mute} volte su 2.${errori.length ? "\n" + errori.join("\n") : ""}`,
+            giusti, completi, stessi, mute, accordi: p.accordi,
+        };
+    },
+});
+
+/** Sei corde, la 1 in alto, e i tasti dal 2 all'8. */
+function diagramma({ corde, tasti, muta }) {
+    const x = (tasto) => 40 + (tasto - 1.5) * 42, y = (corda) => 22 + (corda - 1) * 30;
+    let s = `<rect x="40" y="7" width="294" height="180" rx="14" fill="#22315C"/>`;
+    for (let t = 3; t < 9; t++) s += `<path d="M${40 + (t - 2) * 42} 7v180" stroke="#8C9CCB" stroke-width="1.6"/>`;
+    for (let c = 1; c <= 6; c++) s += `<path d="M40 ${y(c)}h294" stroke="#C9D3EA" stroke-width="${1 + c * 0.45}" opacity="${corde.includes(c) ? 1 : 0.3}"/><text x="26" y="${y(c) + 6}" text-anchor="middle" font-size="16" font-weight="700" fill="${corde.includes(c) ? "#17233F" : "#8C9CCB"}">${c}</text>`;
+    for (let t = 2; t <= 8; t++) s += `<text x="${x(t)}" y="208" text-anchor="middle" font-size="16" font-weight="600" fill="#55607A">${t}</text>`;
+    corde.forEach((c, i) => {
+        s += c === muta ? `<path d="M${x(tasti[i]) - 8} ${y(c) - 8}l16 16m0 -16l-16 16" stroke="#FF8A70" stroke-width="5" stroke-linecap="round"/>`
+            : `<circle cx="${x(tasti[i])}" cy="${y(c)}" r="13.5" fill="#8ADBA6" stroke="#FFF" stroke-width="2.4"/>`;
+    });
+    return `<svg viewBox="0 0 346 214" role="img" aria-label="${corde.map((c, i) => (c === muta ? `corda ${c} muta` : `corda ${c} tasto ${tasti[i]}`)).join(", ")}">${s}</svg>`;
+}
+
+/** Con #accordi nell'indirizzo la pagina propone solo quella prova. */
+const MOSTRATE = location.hash === "#accordi" ? PROVE.filter((p) => p.id === "accordi") : PROVE;
+if (MOSTRATE.length === 1) {
+    $("invito").textContent = "Una prova di circa due minuti, per capire se questo telefono riconosce gli accordi. Appoggialo dove lo terresti per esercitarti.";
+    $("titolo-elenco").textContent = "La prova degli accordi";
+}
+
 const quando = (scarto) => (Math.abs(scarto) < 5 ? "sul clic" : `${Math.round(Math.abs(scarto))} ms ${scarto > 0 ? "in ritardo" : "in anticipo"}`);
 
 const LIBERO = {
@@ -244,6 +320,7 @@ function ricevi({ data }) {
         if (data.nota.corregge) inCorso.note?.pop();
         inCorso.prova.nota?.(inCorso, data.nota);
     }
+    if (data.accordo && inCorso && !inCorso.chiusa) inCorso.prova.accordo?.(inCorso, data.accordo);
     if (data.clic && inCorso) {
         inCorso.sentiti?.push(data.clic);
         inCorso.prova.clic?.(inCorso);
@@ -262,9 +339,9 @@ function elenco(messaggio = "") {
     inCorso = null;
     veglia?.release().catch(() => {});
     veglia = null;
-    $("prove").replaceChildren(...PROVE.map((prova, i) => {
+    $("prove").replaceChildren(...MOSTRATE.map((prova, i) => {
         const riga = document.createElement("li"), tasto = document.createElement("button"), titolo = document.createElement("strong");
-        titolo.textContent = `${i + 1}. ${prova.titolo}`;
+        titolo.textContent = MOSTRATE.length > 1 ? `${i + 1}. ${prova.titolo}` : prova.titolo;
         tasto.append(titolo, prova.durata);
         const r = risultati[prova.id]?.risultato;
         if (r) {
@@ -288,10 +365,11 @@ function avvia(prova) {
     navigator.wakeLock?.request("screen").then((v) => { veglia = v; }, () => {});
     audio.resume();
     lavoro.postMessage({ comincia: true });
-    $("titolo").textContent = prova.id === "libero" ? prova.titolo : `Prova ${PROVE.indexOf(prova) + 1} di 4: ${prova.titolo.toLowerCase()}`;
+    $("titolo").textContent = prova.id === "libero" ? prova.titolo : MOSTRATE.length > 1 ? `Prova ${PROVE.indexOf(prova) + 1} di ${PROVE.length}: ${prova.titolo.toLowerCase()}` : prova.titolo;
     $("spiega").textContent = prova.spiega;
-    $("curva").hidden = true;
-    $("ferma").textContent = prova.id === "note" ? "Ho finito" : prova.id === "libero" ? "Torna alle prove" : "Ferma";
+    $("curva").hidden = $("manico").hidden = true;
+    $("altezza").hidden = false;
+    $("ferma").textContent = prova.id === "note" || prova.id === "accordi" ? "Ho finito" : prova.id === "libero" ? "Torna alle prove" : "Ferma";
     prova.comincia(inCorso);
     mostra("prova");
     requestAnimationFrame(disegna);
@@ -390,10 +468,10 @@ function salva() {
         files[`${id}.wav`] = wav(registrazione, FREQUENZA);
         prove[id] = resto;
     }
-    files["prove.json"] = new TextEncoder().encode(JSON.stringify({ versione: 2, quando: new Date().toISOString(), ...dati(), prove }, null, 1));
+    files["prove.json"] = new TextEncoder().encode(JSON.stringify({ versione: 3, quando: new Date().toISOString(), ...dati(), prove }, null, 1));
     const link = document.createElement("a");
     link.href = URL.createObjectURL(zip(files));
-    link.download = `prova-ascolto-${new Date().toISOString().slice(0, 16).replace(/[T:]/g, "-")}.zip`;
+    link.download = `prova-${MOSTRATE.length > 1 ? "ascolto" : "accordi"}-${new Date().toISOString().slice(0, 16).replace(/[T:]/g, "-")}.zip`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 60000);
     $("salvato").textContent = "Le registrazioni sono nella cartella Download del telefono.";
@@ -404,7 +482,7 @@ $("libero").onclick = () => avvia(LIBERO);
 $("salva").onclick = salva;
 $("ferma").onclick = () => {
     if (!inCorso) return;
-    if (inCorso.prova.id !== "note" && inCorso.prova.id !== "libero") inCorso.annullata = "Prova fermata.";
+    if (!["note", "accordi", "libero"].includes(inCorso.prova.id)) inCorso.annullata = "Prova fermata.";
     finisci(inCorso);
 };
 document.addEventListener("visibilitychange", () => { if (document.hidden && inCorso) interrompi("La prova si è fermata perché la pagina non era più visibile."); });
