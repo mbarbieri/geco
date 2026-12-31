@@ -1809,6 +1809,9 @@ protoOf(TriadResult).jd = function () {
 protoOf(TriadResult).kd = function () {
   return this.fd_1 >= 0.97 && !this.jd();
 };
+protoOf(TriadResult).ld = function () {
+  return !this.kd() && this.hd_1 < 0.55;
+};
 protoOf(TriadResult).toString = function () {
   return 'TriadResult(heard=' + toString(this.dd_1) + ', expected=' + toString(this.ed_1) + ', ratio=' + this.fd_1 + ', balance=' + this.gd_1 + ', explained=' + this.hd_1 + ')';
 };
@@ -1842,7 +1845,7 @@ function spectrum($this, audio) {
   var tmp_0 = new Float64Array(32768);
   while (tmp < 32768) {
     var tmp_1 = tmp;
-    tmp_0[tmp_1] = tmp_1 < 16384 && (4800 + tmp_1 | 0) < audio.length ? audio[4800 + tmp_1 | 0] * $this.md_1[tmp_1] : 0.0;
+    tmp_0[tmp_1] = tmp_1 < 16384 && (4800 + tmp_1 | 0) < audio.length ? audio[4800 + tmp_1 | 0] * $this.nd_1[tmp_1] : 0.0;
     tmp = tmp + 1 | 0;
   }
   var real = tmp_0;
@@ -1850,14 +1853,14 @@ function spectrum($this, audio) {
   fft(real, imaginary);
   var result = new Float64Array(180);
   var inductionVariable = 0;
-  var last = $this.nd_1.length - 1 | 0;
+  var last = $this.od_1.length - 1 | 0;
   if (inductionVariable <= last)
     do {
       var k = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      if ($this.nd_1[k] >= 0) {
-        var tmp_2 = $this.nd_1[k];
-        var tmp0 = result[$this.nd_1[k]];
+      if ($this.od_1[k] >= 0) {
+        var tmp_2 = $this.od_1[k];
+        var tmp0 = result[$this.od_1[k]];
         // Inline function 'kotlin.math.sqrt' call
         var x = real[k] * real[k] + imaginary[k] * imaginary[k];
         // Inline function 'kotlin.comparisons.maxOf' call
@@ -1872,7 +1875,7 @@ function spectrum($this, audio) {
     do {
       var s = inductionVariable_0;
       inductionVariable_0 = inductionVariable_0 + 1 | 0;
-      if (!$this.od_1.t(s)) {
+      if (!$this.pd_1.t(s)) {
         var tmp0_0 = downTo(s, 0);
         var tmp$ret$3;
         $l$block: {
@@ -1885,7 +1888,7 @@ function spectrum($this, audio) {
               var element = inductionVariable_1;
               inductionVariable_1 = inductionVariable_1 + step | 0;
               var it = element;
-              if ($this.od_1.t(it)) {
+              if ($this.pd_1.t(it)) {
                 tmp$ret$3 = element;
                 break $l$block;
               }
@@ -1905,7 +1908,7 @@ function spectrum($this, audio) {
               var element_0 = inductionVariable_2;
               inductionVariable_2 = inductionVariable_2 + 1 | 0;
               var it_0 = element_0;
-              if ($this.od_1.t(it_0)) {
+              if ($this.pd_1.t(it_0)) {
                 tmp$ret$5 = element_0;
                 break $l$block_0;
               }
@@ -1924,7 +1927,7 @@ function spectrum($this, audio) {
     var tmp_5 = tmp_3;
     // Inline function 'kotlin.math.pow' call
     var this_0 = result[tmp_5];
-    tmp_4[tmp_5] = Math.pow(this_0, 0.7) * $this.pd_1[tmp_5];
+    tmp_4[tmp_5] = Math.pow(this_0, 0.7) * $this.qd_1[tmp_5];
     tmp_3 = tmp_3 + 1 | 0;
   }
   return tmp_4;
@@ -1936,13 +1939,13 @@ function fit($this, notes, match) {
   var _iterator__ex2g4s = notes.g();
   while (_iterator__ex2g4s.h()) {
     var item = _iterator__ex2g4s.i();
-    var tmp$ret$2 = item - Companion_getInstance_3().zd_1.p_1 | 0;
+    var tmp$ret$2 = item - Companion_getInstance_3().ae_1.p_1 | 0;
     destination.b(tmp$ret$2);
   }
   var index = destination;
   var best = 0.0;
   var strengths = new Float64Array(3);
-  var _iterator__ex2g4s_0 = Companion_getInstance_3().ae_1.g();
+  var _iterator__ex2g4s_0 = Companion_getInstance_3().be_1.g();
   $l$loop_0: while (_iterator__ex2g4s_0.h()) {
     var subset = _iterator__ex2g4s_0.i();
     // Inline function 'kotlin.collections.map' call
@@ -1956,7 +1959,7 @@ function fit($this, notes, match) {
       var tmp_1 = new Float64Array(tmp_0);
       while (tmp < tmp_0) {
         var tmp_2 = tmp;
-        tmp_1[tmp_2] = tmp_2 < subset.j() ? $this.rd_1.m(index.m(item_0))[index.m(subset.m(tmp_2))] : match[index.m(item_0)];
+        tmp_1[tmp_2] = tmp_2 < subset.j() ? $this.sd_1.m(index.m(item_0))[index.m(subset.m(tmp_2))] : match[index.m(item_0)];
         tmp = tmp + 1 | 0;
       }
       destination_0.b(tmp_1);
@@ -2074,15 +2077,15 @@ function dot($this, a, b) {
 }
 function Companion_3() {
   Companion_instance_3 = this;
-  this.sd_1 = 16384;
-  this.td_1 = 4800;
-  this.ud_1 = 21184;
-  this.vd_1 = 3;
-  this.wd_1 = 150;
-  this.xd_1 = 180;
-  this.yd_1 = 0.7;
-  this.zd_1 = numberRangeToNumber(48, 83);
-  this.ae_1 = listOf_0([listOf_0([0, 1, 2]), listOf_0([0, 1]), listOf_0([0, 2]), listOf_0([1, 2]), listOf(0), listOf(1), listOf(2)]);
+  this.td_1 = 16384;
+  this.ud_1 = 4800;
+  this.vd_1 = 21184;
+  this.wd_1 = 3;
+  this.xd_1 = 150;
+  this.yd_1 = 180;
+  this.zd_1 = 0.7;
+  this.ae_1 = numberRangeToNumber(48, 83);
+  this.be_1 = listOf_0([listOf_0([0, 1, 2]), listOf_0([0, 1]), listOf_0([0, 2]), listOf_0([1, 2]), listOf(0), listOf(1), listOf(2)]);
   var tmp = this;
   // Inline function 'kotlin.collections.flatMap' call
   var tmp0 = listOf_0([listOf_0([0, 4, 7]), listOf_0([0, 3, 8]), listOf_0([0, 5, 9]), listOf_0([0, 3, 7]), listOf_0([0, 4, 9]), listOf_0([0, 5, 8]), listOf_0([0, 3, 6]), listOf_0([0, 3, 9]), listOf_0([0, 6, 9]), listOf_0([0, 4, 8])]);
@@ -2117,10 +2120,10 @@ function Companion_3() {
     var list = destination_0;
     addAll(destination, list);
   }
-  tmp.be_1 = destination;
+  tmp.ce_1 = destination;
   var tmp_0 = this;
   // Inline function 'kotlin.doubleArrayOf' call
-  tmp_0.ce_1 = new Float64Array([0.028, 0.051, 0.258, 0.435, 0.127, 0.03, 0.025, 0.022, 0.021, 0.023, 0.023, 0.022, 0.022, 0.022, 0.02, 0.02, 0.019, 0.019, 0.019, 0.018, 0.02, 0.019, 0.019, 0.019, 0.019, 0.018, 0.019, 0.018, 0.02, 0.019, 0.019, 0.019, 0.02, 0.021, 0.02, 0.024, 0.029, 0.037, 0.207, 0.474, 0.075, 0.03, 0.025, 0.021, 0.021, 0.02, 0.019, 0.017, 0.018, 0.017, 0.017, 0.016, 0.016, 0.017, 0.018, 0.018, 0.018, 0.021, 0.024, 0.104, 0.395, 0.054, 0.022, 0.018, 0.018, 0.018, 0.017, 0.016, 0.016, 0.014, 0.014, 0.015, 0.016, 0.021, 0.078, 0.302, 0.041, 0.016, 0.015, 0.013, 0.013, 0.013, 0.013, 0.013, 0.015, 0.017, 0.209, 0.21, 0.016, 0.015, 0.014, 0.013, 0.012, 0.012, 0.014, 0.026, 0.158, 0.028, 0.013, 0.013, 0.013, 0.014, 0.014, 0.02, 0.186, 0.027, 0.012, 0.012, 0.012, 0.012, 0.029]);
+  tmp_0.de_1 = new Float64Array([0.028, 0.051, 0.258, 0.435, 0.127, 0.03, 0.025, 0.022, 0.021, 0.023, 0.023, 0.022, 0.022, 0.022, 0.02, 0.02, 0.019, 0.019, 0.019, 0.018, 0.02, 0.019, 0.019, 0.019, 0.019, 0.018, 0.019, 0.018, 0.02, 0.019, 0.019, 0.019, 0.02, 0.021, 0.02, 0.024, 0.029, 0.037, 0.207, 0.474, 0.075, 0.03, 0.025, 0.021, 0.021, 0.02, 0.019, 0.017, 0.018, 0.017, 0.017, 0.016, 0.016, 0.017, 0.018, 0.018, 0.018, 0.021, 0.024, 0.104, 0.395, 0.054, 0.022, 0.018, 0.018, 0.018, 0.017, 0.016, 0.016, 0.014, 0.014, 0.015, 0.016, 0.021, 0.078, 0.302, 0.041, 0.016, 0.015, 0.013, 0.013, 0.013, 0.013, 0.013, 0.015, 0.017, 0.209, 0.21, 0.016, 0.015, 0.014, 0.013, 0.012, 0.012, 0.014, 0.026, 0.158, 0.028, 0.013, 0.013, 0.013, 0.014, 0.014, 0.02, 0.186, 0.027, 0.012, 0.012, 0.012, 0.012, 0.029]);
 }
 var Companion_instance_3;
 function Companion_getInstance_3() {
@@ -2130,7 +2133,7 @@ function Companion_getInstance_3() {
 }
 function TriadJudge(sampleRate) {
   Companion_getInstance_3();
-  this.ld_1 = sampleRate;
+  this.md_1 = sampleRate;
   var tmp = this;
   var tmp_0 = 0;
   var tmp_1 = new Float64Array(16384);
@@ -2141,13 +2144,13 @@ function TriadJudge(sampleRate) {
     tmp_1[tmp_2] = 0.5 - 0.5 * Math.cos(x);
     tmp_0 = tmp_0 + 1 | 0;
   }
-  tmp.md_1 = tmp_1;
+  tmp.nd_1 = tmp_1;
   var tmp_3 = this;
   var tmp_4 = 0;
   var tmp_5 = new Int32Array(16385);
   while (tmp_4 < 16385) {
     var tmp_6 = tmp_4;
-    var hz = imul(tmp_6, this.ld_1) / (2.0 * 16384);
+    var hz = imul(tmp_6, this.md_1) / (2.0 * 16384);
     // Inline function 'kotlin.comparisons.maxOf' call
     // Inline function 'kotlin.math.log2' call
     var x_0 = Math.max(hz, 1.0) / 440;
@@ -2164,8 +2167,8 @@ function TriadJudge(sampleRate) {
     tmp_5[tmp_6] = tmp0_elvis_lhs == null ? -1 : tmp0_elvis_lhs;
     tmp_4 = tmp_4 + 1 | 0;
   }
-  tmp_3.nd_1 = tmp_5;
-  this.od_1 = toSet_0(this.nd_1);
+  tmp_3.od_1 = tmp_5;
+  this.pd_1 = toSet_0(this.od_1);
   var tmp_8 = this;
   var tmp_9 = 0;
   var tmp_10 = new Float64Array(180);
@@ -2176,11 +2179,11 @@ function TriadJudge(sampleRate) {
     tmp_10[tmp_11] = 1 / (1 + Math.exp(x_1));
     tmp_9 = tmp_9 + 1 | 0;
   }
-  tmp_8.pd_1 = tmp_10;
+  tmp_8.qd_1 = tmp_10;
   var tmp_12 = this;
   // Inline function 'kotlin.collections.List' call
   // Inline function 'kotlin.collections.MutableList' call
-  var size = count(Companion_getInstance_3().zd_1);
+  var size = count(Companion_getInstance_3().ae_1);
   var list = ArrayList_init_$Create$(size);
   // Inline function 'kotlin.repeat' call
   var inductionVariable = 0;
@@ -2188,23 +2191,23 @@ function TriadJudge(sampleRate) {
     do {
       var index = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      var from = (imul(Companion_getInstance_3().zd_1.p_1 + index | 0, 3) - 150 | 0) - 3 | 0;
+      var from = (imul(Companion_getInstance_3().ae_1.p_1 + index | 0, 3) - 150 | 0) - 3 | 0;
       var tmp_13 = 0;
       var tmp_14 = new Float64Array(180);
       while (tmp_13 < 180) {
         var tmp_15 = tmp_13;
-        var tmp0_elvis_lhs_0 = getOrNull(Companion_getInstance_3().ce_1, tmp_15 - from | 0);
-        tmp_14[tmp_15] = (tmp0_elvis_lhs_0 == null ? 0.0 : tmp0_elvis_lhs_0) * this.pd_1[tmp_15];
+        var tmp0_elvis_lhs_0 = getOrNull(Companion_getInstance_3().de_1, tmp_15 - from | 0);
+        tmp_14[tmp_15] = (tmp0_elvis_lhs_0 == null ? 0.0 : tmp0_elvis_lhs_0) * this.qd_1[tmp_15];
         tmp_13 = tmp_13 + 1 | 0;
       }
       list.b(tmp_14);
     }
      while (inductionVariable < size);
-  tmp_12.qd_1 = list;
+  tmp_12.rd_1 = list;
   var tmp_16 = this;
   // Inline function 'kotlin.collections.List' call
   // Inline function 'kotlin.collections.MutableList' call
-  var size_0 = this.qd_1.j();
+  var size_0 = this.rd_1.j();
   var list_0 = ArrayList_init_$Create$(size_0);
   // Inline function 'kotlin.repeat' call
   var inductionVariable_0 = 0;
@@ -2213,27 +2216,27 @@ function TriadJudge(sampleRate) {
       var index_0 = inductionVariable_0;
       inductionVariable_0 = inductionVariable_0 + 1 | 0;
       var tmp_17 = 0;
-      var tmp_18 = this.qd_1.j();
+      var tmp_18 = this.rd_1.j();
       var tmp_19 = new Float64Array(tmp_18);
       while (tmp_17 < tmp_18) {
         var tmp_20 = tmp_17;
-        tmp_19[tmp_20] = dot(this, this.qd_1.m(index_0), this.qd_1.m(tmp_20));
+        tmp_19[tmp_20] = dot(this, this.rd_1.m(index_0), this.rd_1.m(tmp_20));
         tmp_17 = tmp_17 + 1 | 0;
       }
       list_0.b(tmp_19);
     }
      while (inductionVariable_0 < size_0);
-  tmp_16.rd_1 = list_0;
+  tmp_16.sd_1 = list_0;
 }
-protoOf(TriadJudge).de = function (audio, expected) {
+protoOf(TriadJudge).ee = function (audio, expected) {
   var sound = spectrum(this, audio);
   var total = dot(this, sound, sound) + 1.0E-12;
   var tmp = 0;
-  var tmp_0 = this.qd_1.j();
+  var tmp_0 = this.rd_1.j();
   var tmp_1 = new Float64Array(tmp_0);
   while (tmp < tmp_0) {
     var tmp_2 = tmp;
-    tmp_1[tmp_2] = dot(this, this.qd_1.m(tmp_2), sound);
+    tmp_1[tmp_2] = dot(this, this.rd_1.m(tmp_2), sound);
     tmp = tmp + 1 | 0;
   }
   var match = tmp_1;
@@ -2276,7 +2279,7 @@ protoOf(TriadJudge).de = function (audio, expected) {
      while (!(element === last));
   var moved = destination;
   // Inline function 'kotlin.collections.filter' call
-  var tmp0_0 = plus(plus(Companion_getInstance_3().be_1, moved), listOf(expected));
+  var tmp0_0 = plus(plus(Companion_getInstance_3().ce_1, moved), listOf(expected));
   // Inline function 'kotlin.collections.filterTo' call
   var destination_2 = ArrayList_init_$Create$_0();
   var _iterator__ex2g4s_1 = tmp0_0.g();
@@ -2300,7 +2303,7 @@ protoOf(TriadJudge).de = function (audio, expected) {
         var _iterator__ex2g4s_2 = element_0.g();
         while (_iterator__ex2g4s_2.h()) {
           var element_1 = _iterator__ex2g4s_2.i();
-          var progression = Companion_getInstance_3().zd_1;
+          var progression = Companion_getInstance_3().ae_1;
           var containsLower = progression.p_1;
           if (!(element_1 <= progression.q_1 ? containsLower <= element_1 : false)) {
             tmp$ret$13 = false;
@@ -2367,30 +2370,35 @@ protoOf(TriadJudge).de = function (audio, expected) {
   return new TriadResult(tmp_5, expected, tmp_6, tmp$ret$22, best.w().v6_1 / total);
 };
 function Companion_4() {
-  this.ee_1 = 8;
-  this.fe_1 = 15.0;
-  this.ge_1 = 8.0;
+  this.fe_1 = 8;
+  this.ge_1 = 15.0;
+  this.he_1 = 8.0;
+  this.ie_1 = 14;
 }
 var Companion_instance_4;
 function Companion_getInstance_4() {
   return Companion_instance_4;
 }
 function StrumFinder(hop) {
-  this.he_1 = hop;
-  this.ie_1 = ArrayDeque_init_$Create$();
-  this.je_1 = null;
-  this.ke_1 = 0;
+  this.je_1 = hop;
+  this.ke_1 = ArrayDeque_init_$Create$();
+  this.le_1 = null;
+  this.me_1 = 0;
 }
-protoOf(StrumFinder).le = function (block, level, floor) {
-  this.ie_1.l5(level);
-  if (this.ie_1.f5_1 > 8) {
-    this.ie_1.m5();
+protoOf(StrumFinder).ne = function () {
+  this.le_1 = null;
+  this.ke_1.n5();
+};
+protoOf(StrumFinder).oe = function (block, level, floor) {
+  this.ke_1.l5(level);
+  if (this.ke_1.f5_1 > 8) {
+    this.ke_1.m5();
   }
-  if (this.je_1 == null && this.ie_1.f5_1 === 8 && level >= floor + 15.0 && level >= min(this.ie_1) + 8.0) {
-    this.je_1 = new Float32Array(imul(((21184 + this.he_1 | 0) - 1 | 0) / this.he_1 | 0, this.he_1));
-    this.ke_1 = 0;
+  if ((this.le_1 == null || this.me_1 >= imul(14, this.je_1)) && this.ke_1.f5_1 === 8 && level >= floor + 15.0 && level >= min(this.ke_1) + 8.0) {
+    this.le_1 = new Float32Array(imul(((21184 + this.je_1 | 0) - 1 | 0) / this.je_1 | 0, this.je_1));
+    this.me_1 = 0;
   }
-  var tmp0_elvis_lhs = this.je_1;
+  var tmp0_elvis_lhs = this.le_1;
   var tmp;
   if (tmp0_elvis_lhs == null) {
     return null;
@@ -2399,7 +2407,7 @@ protoOf(StrumFinder).le = function (block, level, floor) {
   }
   var current = tmp;
   // Inline function 'kotlin.collections.copyInto' call
-  var destinationOffset = this.ke_1;
+  var destinationOffset = this.me_1;
   var endIndex = block.length;
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
@@ -2407,11 +2415,11 @@ protoOf(StrumFinder).le = function (block, level, floor) {
   // Inline function 'kotlin.js.unsafeCast' call
   // Inline function 'kotlin.js.asDynamic' call
   arrayCopy(tmp_0, current, destinationOffset, 0, endIndex);
-  this.ke_1 = this.ke_1 + this.he_1 | 0;
-  if (this.ke_1 < current.length)
+  this.me_1 = this.me_1 + this.je_1 | 0;
+  if (this.me_1 < current.length)
     return null;
-  this.je_1 = null;
-  this.ie_1.n5();
+  this.le_1 = null;
+  this.ke_1.n5();
   return current;
 };
 function PitchEstimate(f0Hz, confidence) {
@@ -2557,7 +2565,7 @@ function Pitch__compareTo_impl_btgz8z($this, other) {
   return compareTo(_Pitch___get_midi__impl__3f0xy9($this), _Pitch___get_midi__impl__3f0xy9(other));
 }
 function Pitch__compareTo_impl_btgz8z_0($this, other) {
-  return Pitch__compareTo_impl_btgz8z($this.me_1, other instanceof Pitch ? other.me_1 : THROW_CCE());
+  return Pitch__compareTo_impl_btgz8z($this.pe_1, other instanceof Pitch ? other.pe_1 : THROW_CCE());
 }
 function Companion_5() {
 }
@@ -2574,27 +2582,27 @@ function Pitch__hashCode_impl_4hcbji($this) {
 function Pitch__equals_impl_ri917y($this, other) {
   if (!(other instanceof Pitch))
     return false;
-  if (!($this === other.me_1))
+  if (!($this === other.pe_1))
     return false;
   return true;
 }
 function Pitch(midi) {
-  this.me_1 = midi;
+  this.pe_1 = midi;
 }
-protoOf(Pitch).ne = function (other) {
-  return Pitch__compareTo_impl_btgz8z(this.me_1, other);
+protoOf(Pitch).qe = function (other) {
+  return Pitch__compareTo_impl_btgz8z(this.pe_1, other);
 };
 protoOf(Pitch).a = function (other) {
   return Pitch__compareTo_impl_btgz8z_0(this, other);
 };
 protoOf(Pitch).toString = function () {
-  return Pitch__toString_impl_h9tl9d(this.me_1);
+  return Pitch__toString_impl_h9tl9d(this.pe_1);
 };
 protoOf(Pitch).hashCode = function () {
-  return Pitch__hashCode_impl_4hcbji(this.me_1);
+  return Pitch__hashCode_impl_4hcbji(this.pe_1);
 };
 protoOf(Pitch).equals = function (other) {
-  return Pitch__equals_impl_ri917y(this.me_1, other);
+  return Pitch__equals_impl_ri917y(this.pe_1, other);
 };
 function get_judge() {
   _init_properties_Esporta_kt__dht7fk();
@@ -2617,9 +2625,9 @@ function get_finder() {
 }
 var finder;
 function Ascolto() {
-  this.oe_1 = new FeatureExtractor(get_WEB_CONFIG());
-  this.pe_1 = new Segmenter(get_WEB_CONFIG());
-  this.qe_1 = new HeldNote(get_WEB_CONFIG());
+  this.re_1 = new FeatureExtractor(get_WEB_CONFIG());
+  this.se_1 = new Segmenter(get_WEB_CONFIG());
+  this.te_1 = new HeldNote(get_WEB_CONFIG());
   this.livello = 0.0;
   this.rumore = 0.0;
   this.altezza = NaN;
@@ -2629,38 +2637,38 @@ function Ascolto() {
   this.sicurezza = 0.0;
   this.corregge = false;
 }
-protoOf(Ascolto).re = function () {
+protoOf(Ascolto).ue = function () {
   return this.livello;
 };
-protoOf(Ascolto).se = function () {
+protoOf(Ascolto).ve = function () {
   return this.rumore;
 };
-protoOf(Ascolto).te = function () {
+protoOf(Ascolto).we = function () {
   return this.altezza;
 };
-protoOf(Ascolto).ue = function () {
+protoOf(Ascolto).xe = function () {
   return this.tenuta;
 };
-protoOf(Ascolto).ve = function () {
+protoOf(Ascolto).ye = function () {
   return this.nota;
 };
-protoOf(Ascolto).we = function () {
+protoOf(Ascolto).ze = function () {
   return this.attacco;
 };
-protoOf(Ascolto).xe = function () {
+protoOf(Ascolto).af = function () {
   return this.sicurezza;
 };
-protoOf(Ascolto).ye = function () {
+protoOf(Ascolto).bf = function () {
   return this.corregge;
 };
 protoOf(Ascolto).senti = function (blocco) {
-  var frame = this.oe_1.ga(blocco);
-  var event = this.pe_1.ad(frame);
+  var frame = this.re_1.ga(blocco);
+  var event = this.se_1.ad(frame);
   this.livello = frame.a8_1;
   var tmp = this;
-  var tmp0_elvis_lhs = this.pe_1.zc();
+  var tmp0_elvis_lhs = this.se_1.zc();
   tmp.rumore = tmp0_elvis_lhs == null ? frame.a8_1 : tmp0_elvis_lhs;
-  var loud = this.pe_1.xc_1 && this.livello >= this.rumore + get_WEB_CONFIG().aa_1;
+  var loud = this.se_1.xc_1 && this.livello >= this.rumore + get_WEB_CONFIG().aa_1;
   var hz = frame.c8_1.lb_1;
   var tmp_0 = this;
   var tmp_1;
@@ -2673,7 +2681,7 @@ protoOf(Ascolto).senti = function (blocco) {
   }
   tmp_0.altezza = tmp_1;
   var tmp_2 = this;
-  var tmp1_elvis_lhs = this.qe_1.kb(frame, loud);
+  var tmp1_elvis_lhs = this.te_1.kb(frame, loud);
   tmp_2.tenuta = tmp1_elvis_lhs == null ? NaN : tmp1_elvis_lhs;
   if (event == null)
     return false;
@@ -2684,14 +2692,17 @@ protoOf(Ascolto).senti = function (blocco) {
   return true;
 };
 function Accordi() {
-  this.ze_1 = new StrumFinder(get_WEB_CONFIG().fa());
+  this.cf_1 = new StrumFinder(get_WEB_CONFIG().fa());
 }
 protoOf(Accordi).senti = function (blocco, livello, rumore) {
-  return this.ze_1.le(blocco, livello, rumore);
+  return this.cf_1.oe(blocco, livello, rumore);
+};
+protoOf(Accordi).riparti = function () {
+  return this.cf_1.ne();
 };
 function confrontaTriade(audio, attesa) {
   _init_properties_Esporta_kt__dht7fk();
-  var r = get_judge().de(audio, toList_0(attesa));
+  var r = get_judge().ee(audio, toList_0(attesa));
   var o = {};
   o.giusta = r.kd();
   o.stesseNote = r.id();
@@ -2702,6 +2713,7 @@ function confrontaTriade(audio, attesa) {
   o.rapporto = r.fd_1;
   o.equilibrio = r.gd_1;
   o.spiegato = r.hd_1;
+  o.rumore = r.ld();
   return o;
 }
 function clic() {

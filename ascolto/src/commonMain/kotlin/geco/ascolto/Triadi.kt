@@ -21,6 +21,9 @@ data class TriadResult(val heard: List<Int>, val expected: List<Int>, val ratio:
         const val MIN_RATIO = 0.97
         const val MIN_BALANCE = 0.12
     }
+
+    /** Nessuna triade spiega il suono: erano le dita sulle corde, non un accordo. */
+    val noise get() = !correct && explained < 0.55
 }
 
 /**
@@ -154,6 +157,7 @@ class TriadJudge(private val sampleRate: Int) {
 
 /**
  * Sente quando parte un accordo, dal solo volume: con tre note insieme l'altezza non si legge, quindi [Segmenter] non basta.
+ * Se durante la raccolta arriva un altro attacco si riparte da quello: il primo era il rumore delle dita che si spostano.
  * Restituisce l'audio dall'attacco, quando ce n'è abbastanza per giudicarlo.
  */
 class StrumFinder(private val hop: Int) {
@@ -161,11 +165,14 @@ class StrumFinder(private val hop: Int) {
     private var sound: FloatArray? = null
     private var filled = 0
 
+    /** Dimentica quello che stava raccogliendo: si aspetta un altro accordo. */
+    fun restart() { sound = null; levels.clear() }
+
     /** [floor] è il rumore della stanza, in decibel come [level]. */
     fun add(block: FloatArray, level: Double, floor: Double): FloatArray? {
         levels.addLast(level)
         if (levels.size > BEFORE) levels.removeFirst()
-        if (sound == null && levels.size == BEFORE && level >= floor + ABOVE_FLOOR_DB && level >= levels.min() + RISE_DB) {
+        if ((sound == null || filled >= ATTACK * hop) && levels.size == BEFORE && level >= floor + ABOVE_FLOOR_DB && level >= levels.min() + RISE_DB) {
             sound = FloatArray((TriadJudge.LENGTH + hop - 1) / hop * hop)
             filled = 0
         }
@@ -182,5 +189,6 @@ class StrumFinder(private val hop: Int) {
         const val BEFORE = 8
         const val ABOVE_FLOOR_DB = 15.0
         const val RISE_DB = 8.0
+        const val ATTACK = 14
     }
 }
